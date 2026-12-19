@@ -1,0 +1,12 @@
+{
+  "object_version": "genesis-defence/0.2",
+  "record_id": "urn:uuid:7c9d2e51-3a4b-4f6e-9d1a-2b5c8e0a41f3",
+  "record_digest": "adb80ac1ceb56dfcf574487f04cfc142979638a305870529577c4a2e329b8b75",
+  "artifact_digest": "2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+  "status": "NOT_REQUESTED",
+  "requested_by": null,
+  "requested_at": null,
+  "questions": [],
+  "responses": [],
+  "outcome_recorded_at": null
+}

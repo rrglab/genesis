@@ -1,0 +1,663 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "src/traxin/compute_exchange.py",
+      "digest": {
+        "sha256": "2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+        "gitblob": "becb074dd4ff9eddda4c8458a4c0ea9735128ea6"
+      }
+    }
+  ],
+  "predicateType": "https://reht.dev/attestations/genesis/v0",
+  "predicate": {
+    "record_version": "genesis-record/0.2",
+    "profile": "code/0.2",
+    "record_id": "urn:uuid:7c9d2e51-3a4b-4f6e-9d1a-2b5c8e0a41f3",
+    "created_at": "2026-12-19T16:06:54+00:00",
+    "mandate": {
+      "audience_and_context": "REHT internal build in the private nsolland/traxin repository; the record package is mirrored to nsolland/Index per the mirroring principle. The engine remains a simulated v0; this pilot is evidence about a mechanism (provenance propagation) and about the Capture workflow, not about any market.",
+      "authorisation": "Njål's instruction of 2026-12-19 16:07 CET: build Genesis Capture v0 (prospective capture, not a record 0.3) and run its first pilot on the already-named Exchange gap — GAPS.md G10, the PROVIDER_DECLARED price-provenance flag that exists only as a document. Executed by Framleis (Muse) as coordinator/builder under njål's standing mandate. No external contact, no spend, no production deployment; the adoption of any resulting Genesis record remains njål's own act and is NOT part of this authorisation.",
+      "constraints": [
+        "DESIGN.md rules already locked govern: price provenance propagates into decisions; a declared price is never upgraded; verification measures, never accepts a supplied score; settlement only on verified PASS (unchanged by this work).",
+        "Fail closed: an unverifiable provenance claim is rejected or degrades to the weakest claim (PROVIDER_DECLARED), never upgraded by default, by silence, or by a caller-supplied blanket label.",
+        "Simulated market only: no real counterparties, no real offers, no real money; no deployment of the engine as a service.",
+        "The existing 17-test mechanism suite must stay green; a test may be changed only where it encodes the blanket-label behaviour this pilot exists to remove, and each such change is recorded in the trace.",
+        "Pilot acceptance (njål, 2026-12-19 16:07 CET): at least 3 genuine decisive/substantial steering decisions; 0 documentary_record deltas for code-affecting material events; capture during the work, not after; final record at least G2, target G3 via GitHub anchoring; artifact_verification measured separately on the V-scale; defence separate. If fewer than 3 genuine material decisions arise, stop and report instead of manufacturing decisions.",
+        "No steering theatre: decisions recorded in the trace must be real decision points with real alternatives, resolved by the conservative, spec-consistent option under the locked DESIGN.md rules."
+      ],
+      "goal": "Implement PROVIDER_DECLARED price provenance in the Exchange engine (nsolland/traxin, src/traxin/compute_exchange.py) end to end: prices from non-Norwegian-feed providers carry the PROVIDER_DECLARED flag from the offer into every clearing decision taken on them, and a provider-declared price is never silently upgraded to LIVE. The pilot simultaneously tests Genesis Capture: mandate before build, material decisions checkpointed with real before/after bindings while the work happens, test receipts bound at intermediate states, checkpoint roots anchored externally (GitHub) before the result is known.",
+      "initiating_input": "GAPS.md G10 (exchange-first-real-run package, 2026-12-19): v0's feed covers Norwegian zones with LIVE/FALLBACK flags; QUALIFICATION.md Part D defines the PROVIDER_DECLARED flag for non-Norwegian prices, but no code path yet issues or checks it. Closing it: a small engine extension (provenance enum + decision-log propagation for provider-declared prices). Njål's Capture v0 instruction of 2026-12-19 16:07 CET named this gap as the pilot job.",
+      "initiating_input_medium": "typed",
+      "non_goals": [
+        "No genesis-record/0.3 and no new schema fields: Capture is a workflow around the existing 0.2 record.",
+        "No engine deployment, no external provider contact, no real-run qualification (GAPS G1-G9 remain open).",
+        "No change to settlement, verification or hysteresis semantics; this pilot touches price provenance only."
+      ],
+      "owner": "Njål Gaute Solland",
+      "recorded_at": "2026-12-19T16:26:00+01:00",
+      "responsibility_scope": "Njål Gaute Solland: mandate and standing rules; adoption of the record is his alone and remains pending. Framleis (Muse): capture operation, decision checkpoints, implementation, tests, record assembly. No agent signs on njål's behalf.",
+      "retrospective": false,
+      "success_criteria": [
+        "An offer's price provenance is bound into the attested offer body and enforced at intake: a self-claimed LIVE/FALLBACK provenance from a provider submission is rejected; absence of a claim degrades to PROVIDER_DECLARED.",
+        "Every clearing decision records the provenance of the prices it actually consumed (per offer), including both sides of a migration comparison; no decision is stamped LIVE by default or by a caller-supplied blanket label.",
+        "Price updates and settlement repricing re-stamp provenance honestly: feed-driven updates carry the feed quote's source; a repriced declared price stays declared.",
+        "New tests prove the propagation and the no-upgrade rule end to end; the full suite passes; the pilot's Genesis record is produced by the capture flow and passes verify_genesis.py with exit 0."
+      ],
+      "digest": "c21b1a4da9fbffa36f21c2c4f48bc11e7ad48d88827fecd444ec810c8c476fd6"
+    },
+    "artifact": {
+      "type": "source_file",
+      "title": "VALO Compute & Intelligence Exchange — PROVIDER_DECLARED price provenance (compute_exchange.py)",
+      "repo": {
+        "owner": "nsolland",
+        "name": "traxin",
+        "url": "https://github.com/nsolland/traxin"
+      },
+      "commit": "c4a3a203c7053e7491bfec17272df086a3034bad",
+      "commit_binding": "github_read",
+      "pull_request": {
+        "number": 112,
+        "url": "https://github.com/nsolland/traxin/pull/112",
+        "merged": true,
+        "merge_commit": "c4a3a203c7053e7491bfec17272df086a3034bad",
+        "head_sha": "ca94e2a2d2cfdf4efd9a5127d06cd4f2936da935"
+      },
+      "files": [
+        {
+          "path": "src/traxin/compute_exchange.py",
+          "sha256": "2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+          "git_blob_sha1": "becb074dd4ff9eddda4c8458a4c0ea9735128ea6",
+          "size_bytes": 56442
+        },
+        {
+          "path": "tests/test_provider_declared.py",
+          "sha256": "006395dc1909ee501ee023b58c71f194380da350660eca74a95865c419125158",
+          "git_blob_sha1": "549a92d59b1997e53fcf0e99863904bfd5f5605f",
+          "size_bytes": 10171
+        },
+        {
+          "path": "tests/test_compute_exchange.py",
+          "sha256": "e82b442a69c5cc3682cfd8ef096a2d467c6233779f42e75ed498627449a31af9",
+          "git_blob_sha1": "9c3ab89213ca6372d3b34b7bb8a51ebbfb7e722a",
+          "size_bytes": 22947
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "python",
+          "version": ">=3.11",
+          "kind": "runtime",
+          "assertion_class": "gathered_log"
+        },
+        {
+          "name": "python-stdlib (sqlite3, hashlib, dataclasses, json)",
+          "version": "stdlib",
+          "kind": "runtime",
+          "assertion_class": "gathered_log"
+        },
+        {
+          "name": "cryptography",
+          "version": "as pinned by traxin line",
+          "kind": "runtime (Ed25519 attestation verification)",
+          "assertion_class": "gathered_log"
+        },
+        {
+          "name": "traxin EconomicInstrumentService (valo-economic-instrument/1)",
+          "version": "in-repo",
+          "kind": "in-repo service dependency for reservation/settlement",
+          "assertion_class": "gathered_log"
+        }
+      ]
+    },
+    "genesis_trace": {
+      "root_hash": "d9f7e03df0089920819692e101f2c3d62947ae0bf23ed39770ac6aa0fd3287b7",
+      "event_count": 6,
+      "events": [
+        {
+          "seq": 1,
+          "event_id": "ev-01",
+          "prev_event_hash": null,
+          "occurred_at": "2026-12-19T15:26:23+00:00",
+          "actor_type": "human",
+          "actor_id": "Njål Gaute Solland",
+          "event_type": "instruction",
+          "summary": "Mandate issued before build start: implement PROVIDER_DECLARED price provenance in the Exchange engine end-to-end (GAPS.md G10) as the Genesis Capture v0 pilot, under the locked DESIGN.md rules (provenance propagates into decisions; declared is never upgraded; fail closed).",
+          "rationale": "The flag exists only in QUALIFICATION.md Part D; no code path issues or checks it, and v0 decisions are stamped with a caller-supplied price_source defaulting to LIVE — a provider-declared price is currently indistinguishable from a feed price in the decision log.",
+          "decision": "accept",
+          "consequence": "Capture session opened: mandate digest locked, base SHA 9b6b8025 locked, capture sources registered, before any code change.",
+          "consequence_weight": "substantial",
+          "input_refs": [
+            "GAPS.md G10",
+            "QUALIFICATION.md Part D",
+            "njål instruction 2026-12-19 16:07 CET"
+          ],
+          "output_refs": [],
+          "visibility": "public",
+          "no_artifact_effect": true,
+          "no_artifact_effect_reason": "Mandate and capture session created before the first code change; no artifact bytes existed in changed form or were altered by this event.",
+          "event_hash": "79a6bc3642799f437fa3e6f1d64a19abe1cb511d09d9c80bb76c97dab22c1820"
+        },
+        {
+          "seq": 2,
+          "event_id": "ev-02",
+          "prev_event_hash": "79a6bc3642799f437fa3e6f1d64a19abe1cb511d09d9c80bb76c97dab22c1820",
+          "occurred_at": "2026-12-19T15:30:48+00:00",
+          "actor_type": "agent",
+          "actor_id": "Framleis (Muse), coordinator/builder under njål's mandate",
+          "event_type": "decision",
+          "summary": "Decision 1: price provenance attaches to the OFFER, inside the attested body. Offer gains price_provenance (default PROVIDER_DECLARED, the weakest claim) and price_source_ref; both are part of public_dict() and therefore bound into the offer digest the issuer attests — provenance can no more be altered after attestation than the price itself.",
+          "rationale": "Alternatives rejected: (a) engine-side annotation in the decision log only — mutable, unattested, and separable from the price it describes; (b) a separate provenance registry — parallel state that can drift from the offer. QUALIFICATION.md Part D and the power_feed docstring both treat a price's source as part of what the price claims (ENTP), so the claim belongs inside the attested object. Defaulting to the weakest claim means old offer bodies and silent providers degrade to PROVIDER_DECLARED, never upward.",
+          "decision": "modify",
+          "consequence": "compute_exchange.py: PRICE_PROVENANCES/FEED_PROVENANCES constants; Offer.price_provenance + price_source_ref bound into the attested digest. Proven by tests: default is PROVIDER_DECLARED; post-attestation provenance tampering invalidates the issuer proof; a declared offer round-trips with its named source.",
+          "consequence_weight": "decisive",
+          "input_refs": [
+            "QUALIFICATION.md Part D",
+            "GAPS.md G10"
+          ],
+          "output_refs": [
+            "src/traxin/compute_exchange.py (Offer",
+            " constants)",
+            "test receipt receipts/01-d1-attested-provenance.json"
+          ],
+          "visibility": "public",
+          "artifact_delta": {
+            "kind": "code_change",
+            "before": {
+              "ref": "src/traxin/compute_exchange.py @ checkpoint 1 (previous event)",
+              "digest": "sha256:2b356c67c8ef6e36a345c4a809e884401cc8b795c1415674a0d16815ec096586",
+              "description": "compute_exchange.py at base 9b6b8025 (PR #108 merged bytes, sha256 2b356c67…); tests/test_provider_declared.py absent"
+            },
+            "after": {
+              "ref": "src/traxin/compute_exchange.py @ checkpoint 2 (genesis-capture/provider-declared)",
+              "digest": "sha256:6162e6ec8e5f8bf6b4687f97de0da95a08b6accdfa9fa56f090fcfc4bd2c5d32",
+              "description": "Offer carries price_provenance/price_source_ref inside the attested body; provenance enum + FEED_PROVENANCES constants defined"
+            },
+            "diff_ref": "capture session patches/ev-02/ (patch sha256: src/traxin/compute_exchange.py=e7fa97c9bd75a4bdc128601b76c877ea5273fcb12620f503cdd83dc794f9558b; tests/test_provider_declared.py=7f543311452ed6331fe5bc83a768552df40005192be1a6b162465775233dc6c2); anchored on branch genesis-capture/provider-declared, checkpoint 2",
+            "reconstruction_basis": "git_history",
+            "description": "Provenance moves from an unmodelled property of offer prices to a first-class, attestation-bound offer field with the weakest claim as default."
+          },
+          "event_hash": "007479ecf0d72d5e3278c5a90aad1c5b58134b8f4e0fa81cad3f309bee3fd3c9"
+        },
+        {
+          "seq": 3,
+          "event_id": "ev-03",
+          "prev_event_hash": "007479ecf0d72d5e3278c5a90aad1c5b58134b8f4e0fa81cad3f309bee3fd3c9",
+          "occurred_at": "2026-12-19T15:52:44+00:00",
+          "actor_type": "agent",
+          "actor_id": "Framleis (Muse), coordinator/builder under njål's mandate",
+          "event_type": "rejection",
+          "summary": "Decision 2 (rejection): a provider submission claiming LIVE or FALLBACK provenance is REJECTED at intake, and an unknown provenance is rejected with it. The permissive alternative — accept the claim and record it — was rejected: LIVE/FALLBACK assert facts about REHT's own feed (it answered, or it failed with a reason) that a provider cannot issue and the exchange cannot verify from a submission.",
+          "rationale": "Accepting a self-claimed LIVE would be exactly the silent-upgrade path the locked rules forbid, moved one step earlier: the decision log would thereafter stamp decisions LIVE on a provider's say-so. Fail-closed mirrors the existing attestation gate (a rogue proof is rejected, not annotated). The only legitimate path to LIVE/FALLBACK is the operator applying power_feed quotes through update_offer_price, which re-stamps provenance explicitly (decision 4).",
+          "decision": "reject",
+          "consequence": "compute_offer validates provenance before attestation: unknown provenance and feed-provenance claims produce a REJECTED_OFFER decision and an ExchangeError; only PROVIDER_DECLARED enters the book. Proven by tests: self-claimed LIVE rejected with the reason recorded, self-claimed FALLBACK rejected, unknown provenance rejected.",
+          "consequence_weight": "decisive",
+          "input_refs": [
+            "QUALIFICATION.md Part D",
+            "DESIGN.md locked provenance rule"
+          ],
+          "output_refs": [
+            "src/traxin/compute_exchange.py (compute_offer provenance gate)",
+            "test receipt receipts/02-d2-intake-gate.json"
+          ],
+          "visibility": "public",
+          "artifact_delta": {
+            "kind": "code_change",
+            "before": {
+              "ref": "src/traxin/compute_exchange.py @ checkpoint 2 (previous event)",
+              "digest": "sha256:6162e6ec8e5f8bf6b4687f97de0da95a08b6accdfa9fa56f090fcfc4bd2c5d32",
+              "description": "git blob 13fa87c58061c4bc7a9f3fc390ea3ef915886089"
+            },
+            "after": {
+              "ref": "src/traxin/compute_exchange.py @ checkpoint 3 (genesis-capture/provider-declared)",
+              "digest": "sha256:fdb6ee52cd9f3a600bca774c509beed20b2c565f8171f379e4e883d9972827ca",
+              "description": "git blob b13e1bd6d97796e609fd1ec4ed8f1340d79c4053; changed files: src/traxin/compute_exchange.py"
+            },
+            "diff_ref": "capture session patches/ev-03/ (patch sha256: src/traxin/compute_exchange.py=4ec45b7aed1a740401d8431e21d96ae1e15a419e31a729525cf29eaf935f499b); anchored on branch genesis-capture/provider-declared, checkpoint 3",
+            "reconstruction_basis": "git_history",
+            "description": "Intake gains a fail-closed provenance gate ahead of the attestation check; the book can now only ever contain PROVIDER_DECLARED offers from submissions."
+          },
+          "event_hash": "c2b7254937abe226455fd692e4070a510c4c93828a55ba20c43c5c165e9afa0d"
+        },
+        {
+          "seq": 4,
+          "event_id": "ev-04",
+          "prev_event_hash": "c2b7254937abe226455fd692e4070a510c4c93828a55ba20c43c5c165e9afa0d",
+          "occurred_at": "2026-12-19T15:54:29+00:00",
+          "actor_type": "agent",
+          "actor_id": "Framleis (Muse), coordinator/builder under njål's mandate",
+          "event_type": "correction",
+          "summary": "Decision 3 (correction): clearing decisions no longer carry a caller-supplied blanket price_source, and _decide no longer defaults to LIVE. Each decision records the provenance of the prices it actually consumed, derived from the offers involved: ASSIGN/HOLD_INSUFFICIENT_ESCROW take the winning offer's provenance (plus its price_source_ref when named); MIGRATE/SPLIT/KEEP record the current offer's provenance and the candidate's as price_source_candidate; RESERVE/SETTLED/REFUNDED/DISPUTE_HOLD take the job's offer provenance; a decision that consumed no price (HOLD with no feasible offer) records NONE. clear_market's price_source parameter is removed.",
+          "rationale": "The blanket label was the silent-upgrade mechanism in its purest form: clear_market(price_source='LIVE') was the default, so every decision in a round — including decisions taken on provider-declared prices — was stamped LIVE by construction. A round has no single price basis; each offer does. Correcting the premise (provenance is a property of the consumed prices, not of the clearing round) removes the upgrade path rather than policing its use. Recorded dependency: derivation is only sound if price changes move provenance atomically — that is decision 4; until it lands, the one existing test that encodes the round-level label (test_fallback_price_marked_in_decisions) is deselected with this reason recorded, and is updated at decision 4.",
+          "decision": "modify",
+          "consequence": "Decisions are stamped per consumed offer; mixed-provenance migration comparisons record both sides; no LIVE default remains anywhere in the decision path. Proven by tests: ASSIGN on a declared DE offer records PROVIDER_DECLARED + its named source; no decision in a declared-only world is stamped LIVE; existing suite green (16/17, the one deselection documented above).",
+          "consequence_weight": "decisive",
+          "input_refs": [
+            "DESIGN.md locked provenance rule",
+            "QUALIFICATION.md Part D ('clearing decisions taken on it record the flag')"
+          ],
+          "output_refs": [
+            "src/traxin/compute_exchange.py (clear_market",
+            " _maybe_migrate",
+            " _decide",
+            " reserve",
+            " settle)",
+            "test receipt receipts/03-d3-decision-derivation.json"
+          ],
+          "visibility": "public",
+          "artifact_delta": {
+            "kind": "code_change",
+            "before": {
+              "ref": "src/traxin/compute_exchange.py @ checkpoint 3 (previous event)",
+              "digest": "sha256:fdb6ee52cd9f3a600bca774c509beed20b2c565f8171f379e4e883d9972827ca",
+              "description": "git blob b13e1bd6d97796e609fd1ec4ed8f1340d79c4053"
+            },
+            "after": {
+              "ref": "src/traxin/compute_exchange.py @ checkpoint 4 (genesis-capture/provider-declared)",
+              "digest": "sha256:af8c5cbf142f8af3b10ae0abcf51af52d468a2a2bfba57fc1fc7d93257b25849",
+              "description": "git blob 65feba29c5745528a79e8236c4372232fc903241; changed files: src/traxin/compute_exchange.py"
+            },
+            "diff_ref": "capture session patches/ev-04/ (patch sha256: src/traxin/compute_exchange.py=29d1b0a286c7112cb2cccb3c34b02b69e19c7b4b54e5100f4f1d8428a5df07da); anchored on branch genesis-capture/provider-declared, checkpoint 4",
+            "reconstruction_basis": "git_history",
+            "description": "The decision log's provenance semantics are corrected from round-level caller assertion to per-offer derivation; the LIVE default is deleted."
+          },
+          "event_hash": "acf41283d541e2784c8618af397ccbab6be41341e0439a3ea824bff431bb689d"
+        },
+        {
+          "seq": 5,
+          "event_id": "ev-05",
+          "prev_event_hash": "acf41283d541e2784c8618af397ccbab6be41341e0439a3ea824bff431bb689d",
+          "occurred_at": "2026-12-19T15:55:53+00:00",
+          "actor_type": "agent",
+          "actor_id": "Framleis (Muse), coordinator/builder under njål's mandate",
+          "event_type": "decision",
+          "summary": "Decision 4: price updates move provenance atomically with the price. update_offer_price validates its source against the provenance enum and re-stamps the offer's price_provenance in the same write; its default source changes from LIVE to PROVIDER_DECLARED, so an update that names no basis degrades the claim instead of upgrading it. The legitimate LIVE/FALLBACK path is the operator applying a power_feed quote with source=quote.source. The price_history listing row now records the offer's provenance (was the bare label LISTED), and settlement repricing leaves the offer's provenance unchanged — a reprice is exchange arithmetic on the existing basis, not a feed event.",
+          "rationale": "Decision 3's per-offer derivation is only sound if a price and its provenance cannot drift apart; before this change update_offer_price rewrote the price and stamped only the history row, leaving the offer body claiming the old basis — and its LIVE default meant any unlabelled update silently upgraded a declared price. Atomic re-stamp plus a degrading default closes both. This also discharges decision 3's recorded dependency: the existing fallback test, deselected at checkpoint 3, is updated to the derivation semantics (fallback provenance asserted on the comparison that consumed it; nothing stamped LIVE) and passes again.",
+          "decision": "modify",
+          "consequence": "Full suite green at this state: 29 passed (17 existing incl. the updated fallback test, 12 new provenance tests). Tests prove: feed update re-stamps FALLBACK explicitly; unknown update source rejected with provenance untouched; declared listing rows carry PROVIDER_DECLARED in price_history; a declared current price compared against a LIVE feed candidate records both provenances.",
+          "consequence_weight": "substantial",
+          "input_refs": [
+            "decision 3 dependency note (ev-04)",
+            "power_feed.PriceQuote"
+          ],
+          "output_refs": [
+            "src/traxin/compute_exchange.py (update_offer_price",
+            " compute_offer listing row",
+            " _reprice_after_settlement)",
+            "tests/test_compute_exchange.py (fallback test updated to derivation semantics; patch in patches/ev-05/)",
+            "test receipt receipts/04-d4-atomic-restamp.json"
+          ],
+          "visibility": "public",
+          "artifact_delta": {
+            "kind": "code_change",
+            "before": {
+              "ref": "src/traxin/compute_exchange.py @ checkpoint 4 (previous event)",
+              "digest": "sha256:af8c5cbf142f8af3b10ae0abcf51af52d468a2a2bfba57fc1fc7d93257b25849",
+              "description": "git blob 65feba29c5745528a79e8236c4372232fc903241"
+            },
+            "after": {
+              "ref": "src/traxin/compute_exchange.py @ checkpoint 5 (genesis-capture/provider-declared)",
+              "digest": "sha256:2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+              "description": "git blob becb074dd4ff9eddda4c8458a4c0ea9735128ea6; changed files: src/traxin/compute_exchange.py"
+            },
+            "diff_ref": "capture session patches/ev-05/ (patch sha256: src/traxin/compute_exchange.py=98f679f77025f1367bb94911529f2120176a4b39216a9977b6f2237bfaa9566e); anchored on branch genesis-capture/provider-declared, checkpoint 5",
+            "reconstruction_basis": "git_history",
+            "description": "Price mutation and provenance mutation become one operation; the last silent-upgrade path (unlabelled update defaulting to LIVE) is closed."
+          },
+          "event_hash": "677fecc71fb073427a02e7ecf4165cd17f2db3c43ea4fd4810c03a0da26677aa"
+        },
+        {
+          "event_id": "ev-06",
+          "occurred_at": "2026-12-19T17:05:10+01:00",
+          "actor_type": "agent",
+          "actor_id": "Framleis (Muse), under njål's standing repo mandate (PR flow)",
+          "event_type": "decision",
+          "summary": "PR #112 merged into nsolland/traxin main (merge commit c4a3a203). The merge is the last transition of the checkpointed causal chain — mandate (f7a13ab4) and decisions ev-02..ev-05 were anchored on the checkpoint branch before the PR was created.",
+          "rationale": "The pilot's code change ships through the repo's normal PR flow, as a clean single-purpose PR; the causal history lives on the checkpoint branch, not in commit noise on main.",
+          "decision": "merge",
+          "consequence": "Artifact state at merge is the record's artifact; the full suite re-run against the merged bytes read back from GitHub passes 29/29 in a fresh process.",
+          "consequence_weight": "substantial",
+          "input_refs": [
+            "PR #112",
+            "checkpoint anchors f7a13ab4..9985d50c"
+          ],
+          "output_refs": [
+            "nsolland/traxin main @ c4a3a203c7053e7491bfec17272df086a3034bad"
+          ],
+          "visibility": "public",
+          "artifact_delta": {
+            "kind": "code_change",
+            "before": {
+              "ref": "src/traxin/compute_exchange.py @ base 9b6b8025",
+              "digest": "sha256:2b356c67c8ef6e36a345c4a809e884401cc8b795c1415674a0d16815ec096586",
+              "description": "PR #108 engine: offers carry no provenance; decisions stamped from a caller-supplied clear_market argument defaulting to LIVE."
+            },
+            "after": {
+              "ref": "src/traxin/compute_exchange.py @ merge c4a3a203 (PR #112)",
+              "digest": "sha256:2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+              "description": "PROVIDER_DECLARED provenance end-to-end: attested offer field, fail-closed intake, per-offer decision derivation, atomic update re-stamp."
+            },
+            "diff_ref": "https://github.com/nsolland/traxin/pull/112 (PR diff); per-decision patches in the capture session (genesis/capture/provider-declared/patches/)",
+            "reconstruction_basis": "git_history",
+            "description": "Cumulative base->merge transition; the per-decision transitions are ev-02..ev-05, each anchored before the next was taken."
+          },
+          "seq": 6,
+          "prev_event_hash": "677fecc71fb073427a02e7ecf4165cd17f2db3c43ea4fd4810c03a0da26677aa",
+          "event_hash": "d9f7e03df0089920819692e101f2c3d62947ae0bf23ed39770ac6aa0fd3287b7"
+        }
+      ]
+    },
+    "verification": {
+      "tests": [
+        {
+          "name": "provider-declared provenance suite",
+          "path": "tests/test_provider_declared.py",
+          "framework": "pytest",
+          "command": "python -m pytest tests/test_provider_declared.py -q",
+          "result": {
+            "total": 12,
+            "passed": 12,
+            "failed": 0
+          },
+          "run_context": "Exercised per decision at each capture checkpoint via the selections recorded in the capture receipts (rc-01..rc-04), and in full at the final state: 12 passed. Independently re-run by the record assembler against the merged bytes read back from GitHub: part of the 29-test full-suite re-run, 29 passed in a fresh process."
+        },
+        {
+          "name": "compute_exchange mechanism suite (existing)",
+          "path": "tests/test_compute_exchange.py",
+          "framework": "pytest",
+          "command": "python -m pytest tests/test_compute_exchange.py -q",
+          "result": {
+            "total": 17,
+            "passed": 17,
+            "failed": 0
+          },
+          "run_context": "17 passed at the final state, including test_fallback_price_marked_in_decisions updated at decision 4 to the derivation semantics (it previously encoded the removed round-level label; it was deselected with the reason recorded at checkpoint 3 and restored at checkpoint 4)."
+        }
+      ],
+      "rerun_instructions": "Clone nsolland/traxin at c4a3a203c7053e7491bfec17272df086a3034bad; python -m pytest tests/ -q — expect 29 passed (17 existing + 12 provenance).",
+      "ci": [],
+      "adversarial_tests": [
+        {
+          "name": "self-claimed LIVE provenance at intake",
+          "result": "rejected at the gate, REJECTED_OFFER recorded, never enters book",
+          "source": "tests/test_provider_declared.py"
+        },
+        {
+          "name": "self-claimed FALLBACK provenance at intake",
+          "result": "rejected at the gate",
+          "source": "tests/test_provider_declared.py"
+        },
+        {
+          "name": "unknown provenance value at intake",
+          "result": "rejected at the gate",
+          "source": "tests/test_provider_declared.py"
+        },
+        {
+          "name": "provenance tampered after attestation (declared -> LIVE)",
+          "result": "issuer proof invalid (digest mismatch); offer rejected",
+          "source": "tests/test_provider_declared.py"
+        },
+        {
+          "name": "unknown price-update source",
+          "result": "rejected; offer provenance untouched",
+          "source": "tests/test_provider_declared.py"
+        },
+        {
+          "name": "unlabelled price update",
+          "result": "provenance degrades to PROVIDER_DECLARED, never upgrades",
+          "source": "tests/test_provider_declared.py"
+        }
+      ],
+      "signed_receipts": [],
+      "capture_receipts": [
+        {
+          "receipt": "rc-01 d1-attested-provenance",
+          "state": "after decision 1",
+          "result": "3 passed (provenance selection)"
+        },
+        {
+          "receipt": "rc-02 d2-intake-gate",
+          "state": "after decision 2",
+          "result": "3 passed (intake rejection selection)"
+        },
+        {
+          "receipt": "rc-03 d3-decision-derivation",
+          "state": "after decision 3",
+          "result": "2 passed (derivation selection) + 16 passed existing suite, 1 documented deselection"
+        },
+        {
+          "receipt": "rc-04 d4-atomic-restamp",
+          "state": "after decision 4 (final code state)",
+          "result": "29 passed (full suite, both files)"
+        }
+      ],
+      "independent_verification": [
+        {
+          "verifier": "GitHub canonical repo read (connector)",
+          "what": "PR #112 state (merged, merge commit c4a3a203) and merged file contents at main",
+          "result": "All three changed files read back byte-identical to the tested work copies (SHA-256 recomputed from the read-back bytes); full suite re-run in a fresh process against the read-back tree: 29 passed.",
+          "ref": "https://github.com/nsolland/traxin/pull/112"
+        },
+        {
+          "verifier": "Genesis Capture checkpoint branch (GitHub)",
+          "what": "Contemporaneous anchoring of mandate and decision checkpoints",
+          "result": "Five anchor commits with remote committer timestamps 2026-12-19T15:29:46Z (mandate, before any code change) through 15:56:11Z (decision 4), all before PR #112 was created (16:0xZ) or merged (16:05:10Z); the trace in this record extends the anchored trace by exactly the merge event ev-06.",
+          "ref": "https://github.com/nsolland/traxin/tree/genesis-capture/provider-declared"
+        }
+      ],
+      "known_limits": [
+        "Simulated market: counterparties, prices and deposits are fixtures inside the test runs; no real provider price has flowed through the new code path.",
+        "PROVIDER_DECLARED attests the claim class, not the truth of the named source: price_source_ref is provider-stated text, and REHT has not read the named source — that is precisely what the flag declares.",
+        "Capture was operated by the producing agent: the anchored content is producer-authored (though anchored externally, before the result was known). No independent party generated evidence at occurrence time.",
+        "The provenance test file was written in full at decision 1's checkpoint and exercised per decision via the -k selections the receipts record; the per-decision receipts, not the file's creation time, are the evidence for what was proven at each state."
+      ]
+    },
+    "effect": {
+      "baseline": {
+        "policy": "v0 decision log: price_source stamped from a caller-supplied clear_market argument, defaulting to LIVE; offers carried no provenance field at all",
+        "scenario": "any clearing round in the PR #108 engine",
+        "verified_value_eur": 0,
+        "cost_eur": 0,
+        "icy": 0,
+        "reconstructible_via": "src/traxin/compute_exchange.py @ 9b6b8025 (sha256 2b356c67c8ef6e36a345c4a809e884401cc8b795c1415674a0d16815ec096586); GAPS.md G10; QUALIFICATION.md Part D"
+      },
+      "result": {
+        "policy": "provenance bound in the attested offer body; intake accepts only PROVIDER_DECLARED; decisions derive provenance per consumed offer (both sides of a comparison); price updates re-stamp atomically and degrade by default",
+        "verified_value_eur": 0,
+        "cost_eur": 0,
+        "icy": 0
+      },
+      "measurements": [
+        {
+          "name": "provenance coverage of the decision log",
+          "method": "decision kinds inspected in the merged source and exercised by the suites: every price-consuming decision kind derives its stamp from the consumed offer(s); the LIVE default and the round-level parameter are deleted (grep-verifiable)",
+          "value": "all price-consuming decision kinds",
+          "baseline_value": "none (caller label, LIVE default)",
+          "evidence_class": "measured_code_and_tests"
+        },
+        {
+          "name": "test suite",
+          "method": "pytest, full suite at the merged state, re-run against read-back bytes",
+          "value": 29,
+          "baseline_value": 17,
+          "evidence_class": "measured"
+        }
+      ],
+      "simulation": {
+        "present": true,
+        "description": "The engine remains the simulated v0 market: the provenance mechanism is exercised end-to-end in-process against fixture counterparties. The result evidences mechanism behaviour, not a market and not any real price."
+      },
+      "monte_carlo": {
+        "present": false,
+        "note": "Not applicable: the change is a provenance discipline, evaluated by targeted mechanism tests and adversarial cases, not by sampling."
+      }
+    },
+    "provenance": {
+      "contributors": [
+        {
+          "kind": "human",
+          "name": "Njål Gaute Solland",
+          "role": "mandate (Capture v0 + pilot instruction, locked DESIGN rules); adoption by email (2026-12-19 17:25:43 Europe/Oslo)",
+          "contribution": "Issued the Genesis Capture v0 direction and named this gap as the pilot job (2026-12-19 16:07 CET); the DESIGN.md provenance rules (propagate into decisions, never upgrade a declared price) are his locked constraints. He adopted this record by email on 2026-12-19 17:25:43 Europe/Oslo; the adoption evidence (account-sent email, Message-ID, verbatim body match; DKIM not confirmed from the delivered copy) is recorded in signature.adoption.signature.",
+          "assertion_class": "gathered_log"
+        },
+        {
+          "kind": "model",
+          "name": "Framleis (Muse), coordinator/builder",
+          "role": "capture operation, decision checkpoints, implementation, tests, record assembly",
+          "contribution": "Operated the capture session (mandate, hash-chained trace, per-decision checkpoints anchored on GitHub during the work), took the four recorded decisions under the mandate's conservative/spec-consistent rule, implemented the change, wrote and ran the tests, merged PR #112 and assembled this record. Did not sign anything.",
+          "assertion_class": "gathered_log"
+        },
+        {
+          "kind": "tool",
+          "name": "GitHub (nsolland/traxin)",
+          "role": "checkpoint anchoring, PR record",
+          "contribution": "Hosted the checkpoint branch whose commit timestamps anchor the trace externally during the work, and the PR #112 merge record.",
+          "assertion_class": "gathered_log"
+        },
+        {
+          "kind": "tool",
+          "name": "pytest",
+          "role": "test execution",
+          "contribution": "Ran the mechanism and provenance suites at each checkpoint state and at the merged state.",
+          "assertion_class": "gathered_log"
+        }
+      ]
+    },
+    "value": {
+      "documented_effect": "The Exchange decision log can now distinguish, per decision, a feed price (LIVE/FALLBACK) from a provider-declared price, and the declared flag can no longer be upgraded by attestation tampering, intake claims, round-level labels or unlabelled updates — the precondition QUALIFICATION.md Part D sets for ever clearing on a non-Norwegian resource (GAPS G10, engine side). The pilot also produced the first Genesis record whose steering trace was hash-linked and externally anchored while the work happened (G3).",
+      "not_produced": [
+        "No qualified capacity and no real provider: GAPS G1 and G3-G9 remain open; no non-Norwegian price has been cleared.",
+        "No deployment of the engine as a service (GAPS G2).",
+        "No verification of any declared price's named source — the flag records the claim class, by design.",
+        "No adoption: this record is an unsigned draft until njål signs it."
+      ],
+      "evidence_refs": [
+        "PR #112: https://github.com/nsolland/traxin/pull/112",
+        "Checkpoint branch: https://github.com/nsolland/traxin/tree/genesis-capture/provider-declared",
+        "Index mirror: nsolland/Index reports/2026-12-19/genesis-capture-pilot/"
+      ]
+    },
+    "limitations": {
+      "limitation_line_en": "This record verifies the integrity of a disclosed steering trace and a signed adoption of the identified artifact. It does not by itself verify depth of thought, factual correctness, or comprehension. Comprehension may be tested through the linked defence process.",
+      "limitation_line_no": "Denne posten verifiserer integriteten til et fremlagt styringsspor og en signert adopsjon av det identifiserte artefaktet. Den verifiserer ikke alene tankedybde, faktisk korrekthet eller forståelse. Forståelse kan prøves gjennom den tilknyttede forsvarsprosessen.",
+      "not_proven": [
+        "Depth of thought or comprehension by any contributor (testable only by direct defence).",
+        "That the named source behind any PROVIDER_DECLARED price is real or accurate — the flag attests the claim class, never the source.",
+        "That no steering happened outside the captured channels: observation_coverage states what was captured (this session, the checkpoint branch, the test runs) and the known unobserved channels; the builder's internal reasoning between checkpoints is not captured.",
+        "Legal authorship or copyright in any jurisdiction.",
+        "That G3 anchoring proves the decisions were wise — it proves the trace existed, in this order, before the result was known. Judgment is assessed by reading the decisions, or by defence."
+      ]
+    },
+    "assurance": {
+      "trace_assurance": {
+        "level": "G3",
+        "basis": "Contemporaneous, externally anchored capture: the mandate was locked and pushed to the GitHub checkpoint branch (commit f7a13ab4, remote timestamp 2026-12-19T15:29:46Z) before any code change; each material decision (ev-02..ev-05) was appended to the hash-chained trace and anchored by a checkpoint commit (a0f632fc 15:52:22Z, 5c5f34f6 15:53:07Z, 26882b97 15:54:55Z, 9985d50c 15:56:11Z) before the next decision was taken and before PR #112 existed; the merge event (ev-06) was appended at assembly from the GitHub merge record. Not G4: the anchored artifacts are producer-authored and producer-pushed, and the test receipts are producer-run — no independent party generated or countersigned evidence at occurrence time.",
+        "would_raise": [
+          "G4: critical events bound to independent artifacts at the time they occur — e.g. test receipts issued by a verifier/CI outside the producer's session, or a receiver-side countersignature of checkpoint roots."
+        ]
+      },
+      "artifact_verification": {
+        "level": "V2",
+        "scale": "genesis-verification/0.2 (SPEC-KODE-v0.md §3.10)",
+        "basis": "bound_and_rerun: the suites are bound to the exact merged artifact (SHA-256 2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762) and were re-run in a fresh process against the merged bytes read back from GitHub main: 29 passed. Not V3: no verifier independent of the producer applied its own checks to the artifact's claims (the verify_genesis run validates this record, not the artifact)."
+      },
+      "dimensions_note": "trace_assurance, artifact_verification and defence are three separate dimensions, reported separately and never blended into one score. No trace_assurance level — including G4 — is evidence of understanding (ENTP)."
+    },
+    "observation_coverage": {
+      "capture_sources": [
+        {
+          "source": "genesis-capture session (this directory): mandate, hash-chained trace, patch bundles, test receipts",
+          "kind": "process_log",
+          "assertion_class": "signed_by_tool"
+        },
+        {
+          "source": "checkpoint branch genesis-capture/provider-declared in nsolland/traxin (GitHub): one commit per checkpoint, pushed before the next material decision",
+          "kind": "repository_record",
+          "assertion_class": "gathered_log"
+        },
+        {
+          "source": "local pytest runs at each checkpoint state, registered as receipts with output digests",
+          "kind": "process_log",
+          "assertion_class": "gathered_log"
+        }
+      ],
+      "coverage_start": "2026-12-19T15:26:23+00:00",
+      "coverage_end": "2026-12-19T17:05:10+01:00",
+      "source_continuity": "Contemporaneous capture throughout: mandate and every material event were appended to the hash-chained trace and pushed to the checkpoint branch before the next material decision; the merge event was appended at assembly time from the GitHub merge record (PR #112, 2026-12-19T16:05:10Z).",
+      "known_unobserved_channels": [
+        "The builder agent's internal reasoning between checkpoints — only its decision points, diffs and test receipts are captured.",
+        "Njål's own deliberation before issuing the 16:07 CET instruction — the mandate records the instruction as given, not its formation."
+      ]
+    },
+    "highlights": {
+      "rule": "genesis-highlights/0.2 — rule-chosen, not sender-chosen: (a) most important correction or premise change, (b) largest rejection, (c) last material decision; recomputed by the checker.",
+      "most_important_correction_or_premise_change": "ev-04",
+      "largest_rejection": "ev-03",
+      "last_material_decision": "ev-06"
+    },
+    "challenge": {
+      "scope": "specific_events_only",
+      "full_log_disclosure": false,
+      "terms": "A receiver may challenge specific events in this record, identified by event_id; a concrete dispute must identify the claim in the event that is challenged. There is no general right to the full process log."
+    },
+    "defence_ref": {
+      "object_version": "genesis-defence/0.2",
+      "ref": "genesis-provider-declared.defence.json",
+      "binding": "The defence object binds to this record by record_id and record_digest; defence is a separate appended object, never part of trace assurance."
+    },
+    "signature": {
+      "status": "SIGNED",
+      "record_digest": "adb80ac1ceb56dfcf574487f04cfc142979638a305870529577c4a2e329b8b75",
+      "adoption": {
+        "statement_version": "adoption/0.2",
+        "statement": "I have reviewed this exact version, I adopt it as my contribution, and I take responsibility for its content. I have used the contributors listed in this record's provenance. I will explain and defend the material choices, or accept that the contribution is treated as insufficiently supported if I cannot.",
+        "artifact_digest": "2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+        "adopted_at": "2026-12-19T17:25:43+01:00",
+        "signature": {
+          "method": "email",
+          "evidence": {
+            "from": "njaal@reht.dev",
+            "to": "njaal@reht.dev",
+            "sent_at": "2026-12-19T17:25:43+01:00",
+            "sent_at_timezone": "Europe/Oslo",
+            "subject": "Genesis adoption: genesis-provider-declared (traxin compute_exchange PROVIDER_DECLARED pilot)",
+            "message_id": "<CADvBUqkO48hFJ6GgMgV9xkyMcxpkXN6=RcPHc=k+cwN80EX0Vg@mail.gmail.com>",
+            "body_digest": "d0131c67cd004de935ef52b7dc4eec72fdf552c43a92104171005be5d833b214",
+            "body_digest_basis": "SHA-256 over the exact text/plain MIME part bytes of the delivered message (1220 bytes, CRLF line endings, no trailing newline), as returned by the Gmail API for the delivered Inbox copy (message id 1a28f1f9cc12906b).",
+            "body_match": "The delivered plain-text body matches the approved adoption email verbatim, including the record digest, adoption view digest and artifact SHA-256 that the email adopts.",
+            "dkim_status": "not_confirmed_from_delivered_copy",
+            "dkim_note": "The delivered Inbox copy was inspected through the Gmail API in full format: the headers returned for it contain no Authentication-Results and no DKIM-Signature header; the Sent copy likewise shows no DKIM-Signature. DKIM therefore cannot be confirmed from the copies available here and is NOT claimed or upgraded. The adoption evidence stands as: account-sent email + Message-ID + sent timestamp + verbatim body match."
+          },
+          "adopted_record_digest": "c3cb0d7d28399a2aabcbc5cb6a56574d064d67d1cfdfae445d26af8e4248c67b",
+          "adopted_view_digest": "c96c8f3d335b4e80a038664f0a49e4fcc7ca94e0fe6ceaada2966e5a8d9d881d",
+          "adopted_artifact_digest": "2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+          "note": "The email adopted the record and adoption view at the digests above (the UNSIGNED_DRAFT record c3cb0d7d… and its view c96c8f3d…). Completing the adoption under SPEC §3.9 required replacing the draft limitation lines with the signed variant and completing the contributor role in the record core; signature.record_digest is therefore the recomputed digest of the signed record, while the digests the email actually bound are preserved here unchanged."
+        },
+        "identity_binding": {
+          "type": "domain",
+          "ref": "njaal@reht.dev",
+          "identity_assurance": "account_bound",
+          "note": "Adoption by email from the record owner's own account njaal@reht.dev (domain-bound, account control). This is the binding njål approved and used on 2026-12-19. DKIM could not be confirmed from the delivered copy available through the Gmail API (no Authentication-Results or DKIM-Signature header present on that copy) and is not claimed; the evidence is the account-sent email, its Message-ID, sent timestamp and verbatim body match. Weaker than a self-held cryptographic key, which remains the stronger optional route."
+        },
+        "view_ref": "genesis-provider-declared.adoption-view.md",
+        "view_digest": "b7c5c76a93ac2110ad417d5a7bb3976507c3a424d924efe7ff9436819373f4df"
+      },
+      "evidence_object_digests": [
+        {
+          "object": "capture session trace (trace.jsonl, events ev-01..ev-05 as anchored)",
+          "sha256": "c1b48201afc1a08ed247f36c9f5cf1c51ea2b7ba8d072912f9864bff483fb699"
+        },
+        {
+          "object": "capture session anchor map (anchors.json)",
+          "sha256": "b8ad187b486494c4045c662b50be88bb67963d47d7bbb5ef01b6549679a0c26d"
+        },
+        {
+          "object": "src/traxin/compute_exchange.py @ c4a3a203",
+          "sha256": "2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762"
+        }
+      ],
+      "signing_instructions": "Adoption completed by email on 2026-12-19 17:25:43 Europe/Oslo (see signature.adoption.signature). No further signing instruction applies to this record."
+    }
+  }
+}
