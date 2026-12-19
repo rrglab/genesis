@@ -16,6 +16,12 @@ Genesis is **not** authorship, **not** copyright, and **not** AI detection. The 
 
 That chain is the whole design. Every field in this profile exists to bind one link of it; nothing is added that does not. Scope is explicitly **not** expanded: no market mechanisms, no reputation scoring, no AI detection (see §7).
 
+**Essence (njål, 2026-12-20):**
+
+> «Et verifiserbart artefakt som kan etterprøves, beviser ikke noe annet enn ærlighet — og det er nettopp det som må bevises.»
+
+Recordet beviser ærlighet, ikke forståelse, kvalitet eller sannhet; ærlighet er den eneste av de fire som kan evidensfestes ved konstruksjon, i det øyeblikket den skjer.
+
 **Format:** `genesis-record/0.2`, profile `code/0.2`. **Date:** 2026-12-19. **Status:** profile with one worked example. Not a standard, not deployed infrastructure.
 **Design basis:** `reports/2026-12-19/tilblivelsesbevis/UNDERSOKELSE.md` in nsolland/Index (schema `genesis-record/0.1`, assurance levels G0–G4, proof boundaries, limitation line) and njål's locked 0.2 direction of 2026-12-19 15:44 CET (decision log, §8).
 **This copy:** `genesis/SPEC-KODE-v0.md` in nsolland/traxin — the home repository of the worked example's artifact (`src/traxin/compute_exchange.py`). The package also lives in nsolland/Index at `reports/2026-12-19/tilblivelsesbevis-v0-kode/`.

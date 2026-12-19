@@ -12,6 +12,12 @@ The governing question:
 
 Work is increasingly produced with AI in the loop. Receivers — institutions, reviewers, collaborators — can see the finished artifact but not the process that produced it, so they judge the surface: the form the work arrived in. Genesis exists to make the process itself visible and checkable, so that **the object is judged, not the form it arrived in**. The mechanism demands honesty from the steering hand; it does not demand less AI use — rather the opposite. What it demands is that the human involvement that did occur is shown, bound as evidence, and left open to later verification.
 
+The essence, in the owner's words (Njål Gaute Solland, 2026-12-20):
+
+> «Et verifiserbart artefakt som kan etterprøves, beviser ikke noe annet enn ærlighet — og det er nettopp det som må bevises.»
+
+Recordet beviser ærlighet, ikke forståelse, kvalitet eller sannhet; ærlighet er den eneste av de fire som kan evidensfestes ved konstruksjon, i det øyeblikket den skjer. (The record proves honesty, not understanding, quality or truth; honesty is the only one of the four that can be evidenced by construction, at the moment it happens.)
+
 ## The four goals
 
 1. **Visibility** — make the human's involvement, thought process, and iterations with the AI visible.
