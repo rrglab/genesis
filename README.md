@@ -14,9 +14,11 @@ Work is increasingly produced with AI in the loop. Receivers — institutions, r
 
 The essence, in the owner's words (Njål Gaute Solland, 2026-12-20):
 
-> «Et verifiserbart artefakt som kan etterprøves, beviser ikke noe annet enn ærlighet — og det er nettopp det som må bevises.»
+> «Et verifiserbart artefakt beviser ikke ærlighet. Det gjør det utleverte arbeidet etterprøvbart, med sine begrensninger synlige, og det er nettopp det som kan kreves og kontrolleres.»
 
-Recordet beviser ærlighet, ikke forståelse, kvalitet eller sannhet; ærlighet er den eneste av de fire som kan evidensfestes ved konstruksjon, i det øyeblikket den skjer. (The record proves honesty, not understanding, quality or truth; honesty is the only one of the four that can be evidenced by construction, at the moment it happens.)
+Recordet gjør det utleverte arbeidet uavhengig etterprøvbart. Det beviser ikke at utleveringen er fullstendig, at bidragsyterne var ærlige, eller at innholdet er sant. (The record makes the disclosed work independently checkable. It does not prove that the disclosure is complete, that the contributors were honest, or that the content is true.)
+
+**Correction, 2026-12-20 (njål):** The essence line originally claimed that a verifiable artifact proves honesty. That claim is withdrawn. A signed and anchored record can still contain deliberate omissions and false statements. Genesis does not prove honesty; it makes disclosed work independently checkable, with its limitations visible.
 
 ## The four goals
 
@@ -87,3 +89,5 @@ Genesis 0.2, code profile first. The worked example reached trace_assurance G3 i
 ## License
 
 Apache-2.0. See `LICENSE`.
+
+Users of the standard are also asked, on scout's honour, to keep the three laws in `SCOUTS-HONOR.md`. The honour code is not legally binding and does not change or restrict this license. Genesis cannot prove honesty, so it asks for it instead.

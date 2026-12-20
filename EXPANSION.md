@@ -1,10 +1,14 @@
 # Genesis — Expansion Plan
 
-> «Et verifiserbart artefakt som kan etterprøves, beviser ikke noe annet enn ærlighet — og det er nettopp det som må bevises.»
+> «Et verifiserbart artefakt beviser ikke ærlighet. Det gjør det utleverte arbeidet etterprøvbart, med sine begrensninger synlige, og det er nettopp det som kan kreves og kontrolleres.»
 >
-> *A verifiable artifact that can be re-examined proves nothing other than honesty — and that is exactly what must be proved.*
+> *A verifiable artifact does not prove honesty. It makes the disclosed work independently checkable, with its limitations visible, and that is exactly what can be demanded and verified.*
 
-A Genesis record proves honesty, not understanding, quality or truth. Honesty is the only one of the four that can be evidenced by construction, at the moment it happens. Everything in this plan follows from that line: Genesis does not get stronger claims as it grows. It gets more places where the same claim — *this is how the artifact came to be, under this mandate, through these decisions, adopted by this hand* — can be produced and checked.
+A Genesis record makes the disclosed work independently checkable. It does not prove that the disclosure is complete, that the contributors were honest, or that the content is true, and by itself it evidences neither understanding nor quality.
+
+**Correction, 2026-12-20 (njål):** The essence line originally claimed that a verifiable artifact proves honesty. That claim is withdrawn. A signed and anchored record can still contain deliberate omissions and false statements. Genesis does not prove honesty; it makes disclosed work independently checkable, with its limitations visible.
+
+Everything in this plan follows from that line: Genesis does not get stronger claims as it grows. It gets more places where the same claim — *this is how the artifact came to be, under this mandate, through these decisions, adopted by this hand* — can be produced and checked.
 
 ## The core does not change
 

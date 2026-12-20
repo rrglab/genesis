@@ -16,11 +16,13 @@ Genesis is **not** authorship, **not** copyright, and **not** AI detection. The 
 
 That chain is the whole design. Every field in this profile exists to bind one link of it; nothing is added that does not. Scope is explicitly **not** expanded: no market mechanisms, no reputation scoring, no AI detection (see §7).
 
-**Essence (njål, 2026-12-20):**
+**Essence (njål, 2026-12-20; corrected by njål 2026-12-20, see the correction note below):**
 
-> «Et verifiserbart artefakt som kan etterprøves, beviser ikke noe annet enn ærlighet — og det er nettopp det som må bevises.»
+> «Et verifiserbart artefakt beviser ikke ærlighet. Det gjør det utleverte arbeidet etterprøvbart, med sine begrensninger synlige, og det er nettopp det som kan kreves og kontrolleres.»
 
-Recordet beviser ærlighet, ikke forståelse, kvalitet eller sannhet; ærlighet er den eneste av de fire som kan evidensfestes ved konstruksjon, i det øyeblikket den skjer.
+Recordet gjør det utleverte arbeidet uavhengig etterprøvbart. Det beviser ikke at utleveringen er fullstendig, at bidragsyterne var ærlige, eller at innholdet er sant.
+
+**Korreksjon, 2026-12-20 (njål):** Essenslinjen hevdet opprinnelig at et etterprøvbart artefakt beviser ærlighet. Påstanden er trukket tilbake. En signert og forankret post kan fortsatt inneholde bevisste utelatelser og uriktige opplysninger. Genesis beviser ikke ærlighet; det gjør utlevert arbeid uavhengig etterprøvbart, med begrensningene synlige.
 
 **Format:** `genesis-record/0.2`, profile `code/0.2`. **Date:** 2026-12-19. **Status:** profile with one worked example. Not a standard, not deployed infrastructure.
 **Design basis:** `reports/2026-12-19/tilblivelsesbevis/UNDERSOKELSE.md` in nsolland/Index (schema `genesis-record/0.1`, assurance levels G0–G4, proof boundaries, limitation line) and njål's locked 0.2 direction of 2026-12-19 15:44 CET (decision log, §8).
