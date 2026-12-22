@@ -1,0 +1,361 @@
+{
+  "record_version": "genesis-record/0.2",
+  "profile": "code/0.2",
+  "record_id": "urn:uuid:3f7a1c90-5b2d-4e81-9a44-1c6d8e2b7051",
+  "created_at": "2026-12-22T09:58:52+01:00",
+  "mandate": {
+    "owner": "Njål Gaute Solland",
+    "authorisation": "REG-02 Step 5 mandate via the parent orchestrator for rrglab/genesis at HEAD 7ce99d2039e6a020dc17dfbdbba2dbe375eea931: add two profiles of genesis-record/0.2 as additive documents with one checkable worked example each. No new format, no new checker, no external contact beyond GitHub.",
+    "goal": "Worked example for the compliance evidence bundle profile: bind one control, its evidence requirement, immutable evidence references with target digests, a verification result and the assessment state SUPPORTED_BY_EVIDENCE for one provision reference, with a validity period and a review date.",
+    "constraints": [
+      "Profile of genesis-record/0.2 only; not a new format and not a new checker.",
+      "An assessment state is never a legal conformity conclusion and never grants execution authority.",
+      "Worked example is UNSIGNED_DRAFT; no adoption is claimed."
+    ],
+    "initiating_input": "REG-02 Step 5: define (a) a compliance evidence bundle profile and (b) a re-qualification event profile, each mapping field by field onto the eight genesis-record core fields, each with one complete worked example record checkable by tools/verify_genesis.py as far as its current logic allows.",
+    "initiating_input_medium": "other",
+    "non_goals": [
+      "No legal conformity conclusion.",
+      "No execution authority granted by any field in this record.",
+      "No change to tools/verify_genesis.py."
+    ],
+    "success_criteria": [
+      "Profile fields are bound in the record and mapped onto mandate, artifact, genesis_trace, verification, effect, provenance, value, signature.",
+      "The record is internally consistent under the genesis-record/0.2 checker rules (digests, hash chain, delta rule, highlights rule, limitation variant)."
+    ],
+    "audience_and_context": "Compliance evidence bundle profile, worked example Worked example in rrglab/genesis; the artifact bound is the worked example artifact of this repository (example/artifact/src/traxin/compute_exchange.py at the commit stated in the example record genesis-provider-declared.json).",
+    "responsibility_scope": "Njål Gaute Solland: mandate and adoption (pending). Framleis (Muse): profile drafting and record assembly. No agent signs on the owner's behalf.",
+    "recorded_at": "2026-12-22T09:58:52+01:00",
+    "retrospective": true,
+    "digest": "2419d55fabbe8ecdcb689379a0be749bb28205c99df2ebd338c24341a52503e4"
+  },
+  "artifact": {
+    "type": "source_file",
+    "title": "Compliance evidence bundle, worked example (compute_exchange.py PROVIDER_DECLARED control)",
+    "repo": {
+      "owner": "nsolland",
+      "name": "traxin",
+      "url": "https://github.com/nsolland/traxin"
+    },
+    "commit": "c4a3a203c7053e7491bfec17272df086a3034bad",
+    "commit_binding": "github_read",
+    "files": [
+      {
+        "path": "src/traxin/compute_exchange.py",
+        "sha256": "2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+        "git_blob_sha1": "becb074dd4ff9eddda4c8458a4c0ea9735128ea6",
+        "size_bytes": 56442
+      }
+    ],
+    "dependencies": [
+      {
+        "name": "python",
+        "version": ">=3.11",
+        "kind": "runtime",
+        "assertion_class": "gathered_log"
+      }
+    ]
+  },
+  "genesis_trace": {
+    "root_hash": "a95be92eb702db35148144dd550fd7cc3d6e380003b0cdb13c465ffad4051afa",
+    "event_count": 3,
+    "events": [
+      {
+        "event_id": "ev-01",
+        "occurred_at": "2026-12-22T09:00:00+01:00",
+        "actor_type": "human",
+        "actor_id": "Njål Gaute Solland",
+        "event_type": "instruction",
+        "summary": "REG-02 Step 5 mandate issued: define the compliance evidence bundle profile as a profile of genesis-record/0.2, with the assessment-state enum and the rule that an assessment state is never a legal conformity conclusion and never grants execution authority.",
+        "rationale": "Compliance evidence needs a bound, checkable bundle, not a narrative claim.",
+        "decision": "accept",
+        "consequence": "Profile drafting opened under this mandate.",
+        "consequence_weight": "substantial",
+        "input_refs": [
+          "REG-02 Step 5 mandate"
+        ],
+        "output_refs": [],
+        "visibility": "public",
+        "no_artifact_effect": true,
+        "no_artifact_effect_reason": "Mandate event; it steers the profile work and changes no artifact bytes.",
+        "seq": 1,
+        "prev_event_hash": null,
+        "event_hash": "5a181afd38218276edeb80600c54b76cc0592588254268f7d96d8cecb12e3c90"
+      },
+      {
+        "event_id": "ev-02",
+        "occurred_at": "2026-12-22T09:20:00+01:00",
+        "actor_type": "agent",
+        "actor_id": "Framleis (Muse)",
+        "event_type": "rejection",
+        "summary": "Rejected: encoding the assessment state as a legal conformity verdict (for example 'COMPLIANT') or as an execution permit. The rejected alternative would let a bundle reader treat SUPPORTED_BY_EVIDENCE as a conformity conclusion or as authority to act.",
+        "rationale": "The profile's states describe evidence support only. Conformity is a legal conclusion by a competent authority; execution authority comes from a mandate or permit, never from an evidence bundle.",
+        "decision": "reject",
+        "consequence": "The state enum is limited to SUPPORTED_BY_EVIDENCE, PARTIALLY_SUPPORTED, GAP, NOT_APPLICABLE, UNAVAILABLE, UNASSESSED, and the non-conclusion rule is normative in the profile.",
+        "consequence_weight": "decisive",
+        "input_refs": [
+          "REG-02 Step 5 mandate"
+        ],
+        "output_refs": [
+          "spec/PROFILE-COMPLIANCE-EVIDENCE-BUNDLE-v0.md"
+        ],
+        "visibility": "public",
+        "artifact_delta": {
+          "kind": "other",
+          "before": {
+            "ref": "profile draft without a state enum",
+            "digest": null,
+            "description": "No assessment-state enum existed; the state was never committed as a separate artifact."
+          },
+          "after": {
+            "ref": "spec/PROFILE-COMPLIANCE-EVIDENCE-BUNDLE-v0.md, assessment-state section",
+            "digest": "sha256:2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+            "description": "State enum fixed to the six evidence-support states; the digest shown is the bound artifact digest of this record, used as the evidence target digest in the bundle payload."
+          },
+          "diff_ref": "spec/PROFILE-COMPLIANCE-EVIDENCE-BUNDLE-v0.md (the profile document added with this record)",
+          "reconstruction_basis": "documentary_record",
+          "description": "The rejection changed the profile's normative state vocabulary."
+        },
+        "seq": 2,
+        "prev_event_hash": "5a181afd38218276edeb80600c54b76cc0592588254268f7d96d8cecb12e3c90",
+        "event_hash": "72b23d5c2e4bf64e37ab3a21f833e043f03b6dc006f9dfb6204ccee303b47a62"
+      },
+      {
+        "event_id": "ev-03",
+        "occurred_at": "2026-12-22T09:40:00+01:00",
+        "actor_type": "agent",
+        "actor_id": "Framleis (Muse)",
+        "event_type": "correction",
+        "summary": "Correction: evidence references must carry the target digest of the exact evidence object, not only a locator. A locator alone can be repointed; the digest is what makes the reference immutable and falsifiable.",
+        "rationale": "Genesis core rule: the record points to evidence that can falsify it; a mutable locator does not.",
+        "decision": "modify",
+        "consequence": "Every evidence_refs entry in the bundle payload carries locator, sha256 target digest, and the digest of the artifact or object the evidence is about.",
+        "consequence_weight": "decisive",
+        "input_refs": [
+          "spec/SPEC-KODE-v0.md section 1"
+        ],
+        "output_refs": [
+          "spec/PROFILE-COMPLIANCE-EVIDENCE-BUNDLE-v0.md"
+        ],
+        "visibility": "public",
+        "artifact_delta": {
+          "kind": "other",
+          "before": {
+            "ref": "profile draft, evidence references as locators only",
+            "digest": null,
+            "description": "Locator-only references; the draft state was never committed as a separate artifact."
+          },
+          "after": {
+            "ref": "spec/PROFILE-COMPLIANCE-EVIDENCE-BUNDLE-v0.md, evidence-reference section",
+            "digest": "sha256:2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+            "description": "Evidence references require a target digest; the worked bundle binds the artifact digest 2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762 and the test-file digest 006395dc1909ee501ee023b58c71f194380da350660eca74a95865c419125158."
+          },
+          "diff_ref": "spec/PROFILE-COMPLIANCE-EVIDENCE-BUNDLE-v0.md (the profile document added with this record)",
+          "reconstruction_basis": "documentary_record",
+          "description": "Evidence references became digest-bound."
+        },
+        "seq": 3,
+        "prev_event_hash": "72b23d5c2e4bf64e37ab3a21f833e043f03b6dc006f9dfb6204ccee303b47a62",
+        "event_hash": "a95be92eb702db35148144dd550fd7cc3d6e380003b0cdb13c465ffad4051afa"
+      }
+    ]
+  },
+  "verification": {
+    "tests": [
+      {
+        "name": "provider-declared provenance suite (as reported in the repository's existing worked example record)",
+        "path": "tests/test_provider_declared.py",
+        "framework": "pytest",
+        "command": "python -m pytest tests/test_provider_declared.py -q",
+        "result": {
+          "total": 12,
+          "passed": 12,
+          "failed": 0
+        },
+        "run_context": "Result carried from genesis-provider-declared.json for this worked example; not re-run for this profile record. Hence V1, not V2."
+      }
+    ],
+    "rerun_instructions": "In nsolland/traxin at c4a3a203c7053e7491bfec17272df086a3034bad: python -m pytest tests/test_provider_declared.py -q, then compare the artifact SHA-256 with the bundle's target digest.",
+    "known_limits": [
+      "This verification does not establish legal conformity with any framework.",
+      "The verification result is producer-carried, not independent, in this example."
+    ]
+  },
+  "effect": {
+    "baseline": "No digest-bound evidence bundle existed for this control.",
+    "result": "One bundle binding framework edition, provision, control, evidence requirement, digest-bound evidence, verification result, assessment state SUPPORTED_BY_EVIDENCE, validity period and review date.",
+    "measurements": [],
+    "simulation": {
+      "present": false,
+      "description": "No simulation."
+    },
+    "monte_carlo": {
+      "present": false,
+      "note": "Not applicable."
+    }
+  },
+  "provenance": {
+    "contributors": [
+      {
+        "kind": "human",
+        "name": "Njål Gaute Solland",
+        "role": "mandate; adoption pending",
+        "contribution": "Issued the REG-02 mandate under which these profiles were defined.",
+        "assertion_class": "gathered_log"
+      },
+      {
+        "kind": "model",
+        "name": "Framleis (Muse)",
+        "role": "profile drafting, record assembly",
+        "contribution": "Drafted the profile, assembled this worked example record and computed its digests under the genesis-record/0.2 canonicalisation rules.",
+        "assertion_class": "gathered_log"
+      }
+    ]
+  },
+  "value": {
+    "documented_effect": "A worked, checkable compliance evidence bundle exists as a genesis-record/0.2 record.",
+    "not_produced": [
+      "No legal conformity conclusion.",
+      "No execution authority.",
+      "No independent verification."
+    ],
+    "evidence_refs": [
+      "example/compliance-evidence/genesis-compliance-evidence.json"
+    ]
+  },
+  "limitations": {
+    "limitation_line_en": "This record verifies the integrity of a disclosed steering trace of the identified artifact. The record is an unsigned draft: no adoption of the artifact has taken place, and none is claimed. It does not by itself verify depth of thought, factual correctness, or comprehension. Comprehension may be tested through the linked defence process.",
+    "limitation_line_no": "Denne posten verifiserer integriteten til et fremlagt styringsspor for det identifiserte artefaktet. Posten er et usignert utkast: ingen adopsjon av artefaktet har funnet sted, og ingen adopsjon påstås. Den verifiserer ikke alene tankedybde, faktisk korrekthet eller forståelse. Forståelse kan prøves gjennom den tilknyttede forsvarsprosessen.",
+    "not_proven": [
+      "Legal conformity with any framework or instrument named in the profile payload.",
+      "Execution authority for any action.",
+      "Depth of thought, factual correctness, or comprehension by any contributor.",
+      "That evidence referenced by digest was re-checked by an independent party for this example."
+    ]
+  },
+  "assurance": {
+    "trace_assurance": {
+      "level": "G1",
+      "basis": "Retrospective assembly from the REG-02 Step 5 mandate and the existing worked example record in this repository; mandate.retrospective is true."
+    },
+    "artifact_verification": {
+      "level": "V1",
+      "basis": "Claimed and bound to the exact artifact digest/commit copied from the repository's existing worked example record; not re-run or independently checked for this profile example."
+    }
+  },
+  "observation_coverage": {
+    "capture_sources": [
+      {
+        "source": "REG-02 Step 5 mandate as relayed by the parent orchestrator",
+        "kind": "instruction",
+        "assertion_class": "subject_declared"
+      },
+      {
+        "source": "rrglab/genesis repository at HEAD 7ce99d2039e6a020dc17dfbdbba2dbe375eea931: spec/SPEC-KODE-v0.md, spec/MEKANISME.md, tools/verify_genesis.py, tools/genesis_capture.py, example/genesis-provider-declared.json",
+        "kind": "repository_record",
+        "assertion_class": "gathered_log"
+      }
+    ],
+    "coverage_start": "2026-12-22T08:58:52+01:00",
+    "coverage_end": "2026-12-22T09:58:52+01:00",
+    "source_continuity": "Retrospective reconstruction from the named persistent sources above.",
+    "known_unobserved_channels": [
+      "The parent orchestrator's and the owner's deliberation before the Step 5 mandate was relayed."
+    ]
+  },
+  "highlights": {
+    "rule": "genesis-highlights/0.2",
+    "most_important_correction_or_premise_change": "ev-03",
+    "largest_rejection": "ev-02",
+    "last_material_decision": "ev-03"
+  },
+  "challenge": {
+    "scope": "specific_events_only",
+    "full_log_disclosure": false,
+    "terms": "A receiver may challenge specific events in this record, identified by event_id; a concrete dispute must identify the claim in the event that is challenged. There is no general right to the full process log."
+  },
+  "defence_ref": {
+    "object_version": "genesis-defence/0.2",
+    "ref": "genesis-compliance-evidence.defence.json",
+    "binding": "The defence object binds to this record by record_id and record_digest; defence is a separate appended object, never part of trace assurance. No defence object is included for this profile example; defence status is therefore not checked."
+  },
+  "compliance_evidence_bundle": {
+    "profile": "genesis-compliance-evidence-bundle/0.1",
+    "profile_of": "genesis-record/0.2",
+    "framework": {
+      "name": "Example Framework (worked example only)",
+      "instrument": "Example Instrument",
+      "edition": "2026 edition, as registered in the example",
+      "edition_ref": "example-framework/2026"
+    },
+    "provision_refs": [
+      {
+        "provision": "Art. 1(1)",
+        "title": "Example provision used only to demonstrate the binding shape"
+      }
+    ],
+    "control": {
+      "control_id": "CTRL-EX-01",
+      "statement": "Price provenance of an offer is bound inside the attested offer body and is never upgraded by a caller-supplied label.",
+      "owner_role": "Control owner (example)"
+    },
+    "evidence_requirement": {
+      "requirement_id": "EVREQ-EX-01",
+      "statement": "Evidence must show, for the exact target digest, that the provenance flag is attestation-bound and that a self-claimed upgrade is rejected.",
+      "required_evidence_class": "bound_test_result"
+    },
+    "evidence_refs": [
+      {
+        "locator": "example/artifact/src/traxin/compute_exchange.py",
+        "target_digest": "sha256:2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+        "about_digest": "sha256:2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+        "immutability": "Digest-bound: any byte change changes the digest and breaks this reference."
+      },
+      {
+        "locator": "example/artifact/tests/test_provider_declared.py",
+        "target_digest": "sha256:006395dc1909ee501ee023b58c71f194380da350660eca74a95865c419125158",
+        "about_digest": "sha256:2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+        "immutability": "Digest-bound as above."
+      }
+    ],
+    "verification_result": {
+      "method": "Producer-claimed reading of the repository's existing worked example record (genesis-provider-declared.json), which reports the provider-declared suite passing at this artifact digest.",
+      "result": "PASS_CLAIMED",
+      "checked_target_digest": "sha256:2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+      "independence": "Not independent for this profile example; artifact_verification is V1."
+    },
+    "assessment": {
+      "state": "SUPPORTED_BY_EVIDENCE",
+      "assessed_at": "2026-12-22T09:58:52+01:00",
+      "assessor": "Framleis (Muse), under the owner's mandate",
+      "basis": "The evidence references above are digest-bound to the target and the verification result names the same target digest.",
+      "non_conclusion_rule": "This assessment state is NOT a legal conformity conclusion and grants NO execution authority."
+    },
+    "validity": {
+      "valid_from": "2026-12-22",
+      "valid_until": "2027-06-22",
+      "review_date": "2027-06-22",
+      "review_trigger": "Expiry, or a re-qualification event touching provision Art. 1(1) or the target digest, whichever is earlier."
+    }
+  },
+  "signature": {
+    "status": "UNSIGNED_DRAFT",
+    "record_digest": "f95c6b950d0879c76fbd78ae57b4eb1997ec36c6c8dd4bddc6d3083672b07ed2",
+    "adoption": {
+      "statement_version": "adoption/0.2",
+      "statement": "I have reviewed this exact version, I adopt it as my contribution, and I take responsibility for its content. I have used the contributors listed in this record's provenance. I will explain and defend the material choices, or accept that the contribution is treated as insufficiently supported if I cannot.",
+      "artifact_digest": "2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+      "adopted_at": null,
+      "signature": null,
+      "identity_binding": {
+        "type": "github",
+        "ref": "nsolland",
+        "identity_assurance": "platform_bound"
+      },
+      "view_ref": "genesis-compliance-evidence.adoption-view.md",
+      "view_digest": "9924f52b13bcd86125bbbca91c0e1b4c7a957c4bcf328d91bc0e0f34fdd7b4ab"
+    },
+    "evidence_object_digests": [],
+    "signing_instructions": "Owner reviews the rendered adoption view named in view_ref, confirms its SHA-256 equals view_digest, replaces the draft limitation lines with the signed variant if signing, recomputes record_digest, and signs. No one may sign on the owner's behalf."
+  }
+}

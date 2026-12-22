@@ -1,0 +1,340 @@
+{
+  "record_version": "genesis-record/0.2",
+  "profile": "code/0.2",
+  "record_id": "urn:uuid:8d4e6b27-1f09-4c53-b6a8-5e9f0d3a9246",
+  "created_at": "2026-12-22T09:58:52+01:00",
+  "mandate": {
+    "owner": "Njål Gaute Solland",
+    "authorisation": "REG-02 Step 5 mandate via the parent orchestrator for rrglab/genesis at HEAD 7ce99d2039e6a020dc17dfbdbba2dbe375eea931: add two profiles of genesis-record/0.2 as additive documents with one checkable worked example each. No new format, no new checker, no external contact beyond GitHub.",
+    "goal": "Worked example for the re-qualification event profile: bind a controlled-system target digest change (old digest to new digest, both taken from the repository's existing worked example), the affected control and assessment, the invalidation outcome (assessment to UNASSESSED, qualification to UNKNOWN) and the re-qualification task created.",
+    "constraints": [
+      "Profile of genesis-record/0.2 only; not a new format and not a new checker.",
+      "An assessment state is never a legal conformity conclusion and never grants execution authority.",
+      "Worked example is UNSIGNED_DRAFT; no adoption is claimed."
+    ],
+    "initiating_input": "REG-02 Step 5: define (a) a compliance evidence bundle profile and (b) a re-qualification event profile, each mapping field by field onto the eight genesis-record core fields, each with one complete worked example record checkable by tools/verify_genesis.py as far as its current logic allows.",
+    "initiating_input_medium": "other",
+    "non_goals": [
+      "No legal conformity conclusion.",
+      "No execution authority granted by any field in this record.",
+      "No change to tools/verify_genesis.py."
+    ],
+    "success_criteria": [
+      "Profile fields are bound in the record and mapped onto mandate, artifact, genesis_trace, verification, effect, provenance, value, signature.",
+      "The record is internally consistent under the genesis-record/0.2 checker rules (digests, hash chain, delta rule, highlights rule, limitation variant)."
+    ],
+    "audience_and_context": "Re-qualification event profile, worked example Worked example in rrglab/genesis; the artifact bound is the worked example artifact of this repository (example/artifact/src/traxin/compute_exchange.py at the commit stated in the example record genesis-provider-declared.json).",
+    "responsibility_scope": "Njål Gaute Solland: mandate and adoption (pending). Framleis (Muse): profile drafting and record assembly. No agent signs on the owner's behalf.",
+    "recorded_at": "2026-12-22T09:58:52+01:00",
+    "retrospective": true,
+    "digest": "4e3d59c5fdf995e2d684de464a2face2d9e28d82bd3030c4a70d1473dba536df"
+  },
+  "artifact": {
+    "type": "source_file",
+    "title": "Re-qualification event, worked example (target digest change for compute_exchange.py)",
+    "repo": {
+      "owner": "nsolland",
+      "name": "traxin",
+      "url": "https://github.com/nsolland/traxin"
+    },
+    "commit": "c4a3a203c7053e7491bfec17272df086a3034bad",
+    "commit_binding": "github_read",
+    "files": [
+      {
+        "path": "src/traxin/compute_exchange.py",
+        "sha256": "2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+        "git_blob_sha1": "becb074dd4ff9eddda4c8458a4c0ea9735128ea6",
+        "size_bytes": 56442
+      }
+    ],
+    "dependencies": [
+      {
+        "name": "python",
+        "version": ">=3.11",
+        "kind": "runtime",
+        "assertion_class": "gathered_log"
+      }
+    ]
+  },
+  "genesis_trace": {
+    "root_hash": "b2cd37d4f343ee366d971f28626f3d3551d26134242d6077ca2c4c2115f7b28d",
+    "event_count": 3,
+    "events": [
+      {
+        "event_id": "ev-01",
+        "occurred_at": "2026-12-22T09:00:00+01:00",
+        "actor_type": "human",
+        "actor_id": "Njål Gaute Solland",
+        "event_type": "instruction",
+        "summary": "REG-02 Step 5 mandate issued: define the re-qualification event profile as a profile of genesis-record/0.2, with the two trigger types, the invalidation outcome (assessment to UNASSESSED, qualification to UNKNOWN) and a re-qualification task.",
+        "rationale": "A qualification that silently survives a change to what it was assessed against is a false claim.",
+        "decision": "accept",
+        "consequence": "Profile drafting opened under this mandate.",
+        "consequence_weight": "substantial",
+        "input_refs": [
+          "REG-02 Step 5 mandate"
+        ],
+        "output_refs": [],
+        "visibility": "public",
+        "no_artifact_effect": true,
+        "no_artifact_effect_reason": "Mandate event; it steers the profile work and changes no artifact bytes.",
+        "seq": 1,
+        "prev_event_hash": null,
+        "event_hash": "cc9a8d259e28eb7b6d0d8f1d22e968309b998e407466a13869380059697de112"
+      },
+      {
+        "event_id": "ev-02",
+        "occurred_at": "2026-12-22T09:25:00+01:00",
+        "actor_type": "agent",
+        "actor_id": "Framleis (Muse)",
+        "event_type": "rejection",
+        "summary": "Rejected: keeping the prior assessment state and qualification in force until a reviewer happens to re-check after a target digest change. The rejected alternative leaves a stale SUPPORTED_BY_EVIDENCE claim standing over bytes it was never assessed against.",
+        "rationale": "Invalidation must be the automatic consequence of the trigger, not a later editorial decision.",
+        "decision": "reject",
+        "consequence": "The profile makes invalidation normative: on a trigger, affected assessments move to UNASSESSED and affected qualifications to UNKNOWN, and a re-qualification task is created in the same event.",
+        "consequence_weight": "decisive",
+        "input_refs": [
+          "REG-02 Step 5 mandate"
+        ],
+        "output_refs": [
+          "spec/PROFILE-REQUALIFICATION-EVENT-v0.md"
+        ],
+        "visibility": "public",
+        "artifact_delta": {
+          "kind": "other",
+          "before": {
+            "ref": "profile draft with review-only invalidation",
+            "digest": null,
+            "description": "Invalidation depended on a later review; the draft state was never committed as a separate artifact."
+          },
+          "after": {
+            "ref": "spec/PROFILE-REQUALIFICATION-EVENT-v0.md, invalidation section",
+            "digest": "sha256:2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+            "description": "Invalidation is automatic on trigger: assessment to UNASSESSED, qualification to UNKNOWN."
+          },
+          "diff_ref": "spec/PROFILE-REQUALIFICATION-EVENT-v0.md (the profile document added with this record)",
+          "reconstruction_basis": "documentary_record",
+          "description": "The rejection changed invalidation from discretionary to automatic."
+        },
+        "seq": 2,
+        "prev_event_hash": "cc9a8d259e28eb7b6d0d8f1d22e968309b998e407466a13869380059697de112",
+        "event_hash": "7ef762acc0c0a8c6b149e7b5991191b955d97c088bb23bb6fff91a007a4c8191"
+      },
+      {
+        "event_id": "ev-03",
+        "occurred_at": "2026-12-22T09:45:00+01:00",
+        "actor_type": "agent",
+        "actor_id": "Framleis (Muse)",
+        "event_type": "correction",
+        "summary": "Correction: a target-digest trigger must bind BOTH the old and the new target digest, and an edition-change trigger must bind the change record digest. Binding only the new state would make the change itself unfalsifiable.",
+        "rationale": "Genesis core rule: the record points to evidence that can falsify it; a one-sided digest cannot show what changed.",
+        "decision": "modify",
+        "consequence": "The profile requires old_target_digest and new_target_digest for digest triggers, and change_record_digest for registered-edition change triggers.",
+        "consequence_weight": "decisive",
+        "input_refs": [
+          "spec/SPEC-KODE-v0.md section 1"
+        ],
+        "output_refs": [
+          "spec/PROFILE-REQUALIFICATION-EVENT-v0.md"
+        ],
+        "visibility": "public",
+        "artifact_delta": {
+          "kind": "other",
+          "before": {
+            "ref": "profile draft binding only the new target digest",
+            "digest": "sha256:2b356c67c8ef6e36a345c4a809e884401cc8b795c1415674a0d16815ec096586",
+            "description": "Old target state: src/traxin/compute_exchange.py at the base state documented in the existing worked example (sha256 2b356c67c8ef6e36a345c4a809e884401cc8b795c1415674a0d16815ec096586)."
+          },
+          "after": {
+            "ref": "spec/PROFILE-REQUALIFICATION-EVENT-v0.md, trigger section",
+            "digest": "sha256:2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+            "description": "New target state: src/traxin/compute_exchange.py at merge commit c4a3a203 (sha256 2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762). Both digests are bound."
+          },
+          "diff_ref": "example/genesis-provider-declared.json, genesis_trace events ev-02 to ev-06 (base to merge transition)",
+          "reconstruction_basis": "documentary_record",
+          "description": "Trigger binding became two-sided."
+        },
+        "seq": 3,
+        "prev_event_hash": "7ef762acc0c0a8c6b149e7b5991191b955d97c088bb23bb6fff91a007a4c8191",
+        "event_hash": "b2cd37d4f343ee366d971f28626f3d3551d26134242d6077ca2c4c2115f7b28d"
+      }
+    ]
+  },
+  "verification": {
+    "tests": [
+      {
+        "name": "provider-declared provenance suite (as reported in the repository's existing worked example record)",
+        "path": "tests/test_provider_declared.py",
+        "framework": "pytest",
+        "command": "python -m pytest tests/test_provider_declared.py -q",
+        "result": {
+          "total": 12,
+          "passed": 12,
+          "failed": 0
+        },
+        "run_context": "Result carried from genesis-provider-declared.json; it evidences the new target state, not a re-qualification. The re-qualification task REQUAL-EX-01 remains OPEN."
+      }
+    ],
+    "rerun_instructions": "Compare SHA-256 of src/traxin/compute_exchange.py at the base state and at c4a3a203c7053e7491bfec17272df086a3034bad with old_target_digest and new_target_digest in the requalification_event payload.",
+    "known_limits": [
+      "This record does not itself re-qualify anything; it invalidates and creates the task.",
+      "No independent verification was performed for this example."
+    ]
+  },
+  "effect": {
+    "baseline": "Assessment SUPPORTED_BY_EVIDENCE and qualification as stated in the affected bundle, both bound to the old target digest.",
+    "result": "Assessment UNASSESSED, qualification UNKNOWN, re-qualification task REQUAL-EX-01 OPEN, all bound to the old and new target digests.",
+    "measurements": [],
+    "simulation": {
+      "present": false,
+      "description": "No simulation."
+    },
+    "monte_carlo": {
+      "present": false,
+      "note": "Not applicable."
+    }
+  },
+  "provenance": {
+    "contributors": [
+      {
+        "kind": "human",
+        "name": "Njål Gaute Solland",
+        "role": "mandate; adoption pending",
+        "contribution": "Issued the REG-02 mandate under which these profiles were defined.",
+        "assertion_class": "gathered_log"
+      },
+      {
+        "kind": "model",
+        "name": "Framleis (Muse)",
+        "role": "profile drafting, record assembly",
+        "contribution": "Drafted the profile, assembled this worked example record and computed its digests under the genesis-record/0.2 canonicalisation rules.",
+        "assertion_class": "gathered_log"
+      }
+    ]
+  },
+  "value": {
+    "documented_effect": "A worked, checkable re-qualification event exists as a genesis-record/0.2 record: trigger, both digests, affected control and assessment, invalidation outcome and task are bound in one record.",
+    "not_produced": [
+      "No re-qualification (task REQUAL-EX-01 is OPEN).",
+      "No legal conformity conclusion.",
+      "No execution authority."
+    ],
+    "evidence_refs": [
+      "example/requalification-event/genesis-requalification-event.json"
+    ]
+  },
+  "limitations": {
+    "limitation_line_en": "This record verifies the integrity of a disclosed steering trace of the identified artifact. The record is an unsigned draft: no adoption of the artifact has taken place, and none is claimed. It does not by itself verify depth of thought, factual correctness, or comprehension. Comprehension may be tested through the linked defence process.",
+    "limitation_line_no": "Denne posten verifiserer integriteten til et fremlagt styringsspor for det identifiserte artefaktet. Posten er et usignert utkast: ingen adopsjon av artefaktet har funnet sted, og ingen adopsjon påstås. Den verifiserer ikke alene tankedybde, faktisk korrekthet eller forståelse. Forståelse kan prøves gjennom den tilknyttede forsvarsprosessen.",
+    "not_proven": [
+      "Legal conformity with any framework or instrument named in the profile payload.",
+      "Execution authority for any action.",
+      "Depth of thought, factual correctness, or comprehension by any contributor.",
+      "That evidence referenced by digest was re-checked by an independent party for this example."
+    ]
+  },
+  "assurance": {
+    "trace_assurance": {
+      "level": "G1",
+      "basis": "Retrospective assembly from the REG-02 Step 5 mandate and the existing worked example record in this repository; mandate.retrospective is true."
+    },
+    "artifact_verification": {
+      "level": "V1",
+      "basis": "Claimed and bound to the exact artifact digest/commit copied from the repository's existing worked example record; not re-run or independently checked for this profile example."
+    }
+  },
+  "observation_coverage": {
+    "capture_sources": [
+      {
+        "source": "REG-02 Step 5 mandate as relayed by the parent orchestrator",
+        "kind": "instruction",
+        "assertion_class": "subject_declared"
+      },
+      {
+        "source": "rrglab/genesis repository at HEAD 7ce99d2039e6a020dc17dfbdbba2dbe375eea931: spec/SPEC-KODE-v0.md, spec/MEKANISME.md, tools/verify_genesis.py, tools/genesis_capture.py, example/genesis-provider-declared.json",
+        "kind": "repository_record",
+        "assertion_class": "gathered_log"
+      }
+    ],
+    "coverage_start": "2026-12-22T08:58:52+01:00",
+    "coverage_end": "2026-12-22T09:58:52+01:00",
+    "source_continuity": "Retrospective reconstruction from the named persistent sources above.",
+    "known_unobserved_channels": [
+      "The parent orchestrator's and the owner's deliberation before the Step 5 mandate was relayed."
+    ]
+  },
+  "highlights": {
+    "rule": "genesis-highlights/0.2",
+    "most_important_correction_or_premise_change": "ev-03",
+    "largest_rejection": "ev-02",
+    "last_material_decision": "ev-03"
+  },
+  "challenge": {
+    "scope": "specific_events_only",
+    "full_log_disclosure": false,
+    "terms": "A receiver may challenge specific events in this record, identified by event_id; a concrete dispute must identify the claim in the event that is challenged. There is no general right to the full process log."
+  },
+  "defence_ref": {
+    "object_version": "genesis-defence/0.2",
+    "ref": "genesis-requalification-event.defence.json",
+    "binding": "The defence object binds to this record by record_id and record_digest; defence is a separate appended object, never part of trace assurance. No defence object is included for this profile example; defence status is therefore not checked."
+  },
+  "requalification_event": {
+    "profile": "genesis-requalification-event/0.1",
+    "profile_of": "genesis-record/0.2",
+    "trigger": {
+      "type": "controlled_system_target_digest_change",
+      "detected_at": "2026-12-22T09:58:52+01:00",
+      "old_target_digest": "sha256:2b356c67c8ef6e36a345c4a809e884401cc8b795c1415674a0d16815ec096586",
+      "new_target_digest": "sha256:2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+      "target_ref": "src/traxin/compute_exchange.py in nsolland/traxin",
+      "change_record_digest": null,
+      "change_record_note": "Not applicable to this trigger type. For the other trigger type (registered-edition change record touching a referenced provision) this profile requires change_record_digest instead of old/new target digests; see the profile document."
+    },
+    "affected": {
+      "controls": [
+        "CTRL-EX-01"
+      ],
+      "assessments": [
+        "urn:uuid:3f7a1c90-5b2d-4e81-9a44-1c6d8e2b7051 (compliance evidence bundle worked example)"
+      ],
+      "provision_refs": [
+        "Art. 1(1) (example provision)"
+      ]
+    },
+    "invalidation": {
+      "assessment_state_after": "UNASSESSED",
+      "qualification_after": "UNKNOWN",
+      "effective_at": "2026-12-22T09:58:52+01:00",
+      "rule": "On this trigger the affected assessment is UNASSESSED and the affected qualification is UNKNOWN until a re-qualification task completes with new evidence bound to the new target digest. The prior state is not carried over."
+    },
+    "requalification_task": {
+      "task_id": "REQUAL-EX-01",
+      "title": "Re-assess CTRL-EX-01 against target digest sha256:2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+      "created_at": "2026-12-22T09:58:52+01:00",
+      "status": "OPEN",
+      "completion_rule": "Closes only with a new compliance evidence bundle whose evidence references are bound to the new target digest and whose verification result names that digest."
+    },
+    "non_authority_rule": "This event grants no execution authority and makes no legal conformity conclusion; it only invalidates and creates a task."
+  },
+  "signature": {
+    "status": "UNSIGNED_DRAFT",
+    "record_digest": "5cb5befa634d47a7c9e4730feab44642d30e01d59baf026fb47c427612ab006d",
+    "adoption": {
+      "statement_version": "adoption/0.2",
+      "statement": "I have reviewed this exact version, I adopt it as my contribution, and I take responsibility for its content. I have used the contributors listed in this record's provenance. I will explain and defend the material choices, or accept that the contribution is treated as insufficiently supported if I cannot.",
+      "artifact_digest": "2bee937f584128c71764c4965b7e0c3fb0e7f50366962205b3557d6dc9382762",
+      "adopted_at": null,
+      "signature": null,
+      "identity_binding": {
+        "type": "github",
+        "ref": "nsolland",
+        "identity_assurance": "platform_bound"
+      },
+      "view_ref": "genesis-requalification-event.adoption-view.md",
+      "view_digest": "c0928723a40e20782d6a1bc7aaf47d2e9bc93076f39e4561b3962eb3b083d85c"
+    },
+    "evidence_object_digests": [],
+    "signing_instructions": "Owner reviews the rendered adoption view named in view_ref, confirms its SHA-256 equals view_digest, replaces the draft limitation lines with the signed variant if signing, recomputes record_digest, and signs. No one may sign on the owner's behalf."
+  }
+}
