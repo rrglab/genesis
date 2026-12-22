@@ -78,3 +78,7 @@ Supplying `--artifact example/artifact/src/traxin/compute_exchange.py` additiona
 Not a re-qualification, not a waiver, and not a grace period. This profile exists to make a stale claim stop standing. It does not decide whether the new edition or the new digest is better, worse, or conforming; it records that the old claim no longer binds to the thing it was made about, and it creates the task that can earn a new claim.
 
 *Profile author: Framleis (Muse), under Njål Gaute Solland's REG-02 mandate, 2026-12-22. Worked example is an unsigned draft; no adoption is claimed.*
+
+## 7. Profile validation
+
+Conformance to this profile is checked by `tools/validate_genesis_profiles.py` (see `spec/PROFILE-VALIDATION-v0.md`), which validates the payload against the semantics declared in sections 2 to 4 above: the closed trigger set, the per-trigger digest rules, the fixed invalidation outcome, the task-at-creation state and, when the affected bundle record is supplied, the cross-record bindings. Profile validation checks conformance to the profile, never the truth of the underlying claims; a passing record's event may still misdescribe what changed, and no execution authority follows from a pass. First run (2026-12-22): the worked example in `example/requalification-event/` conforms, including the cross-record rules.

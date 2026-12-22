@@ -80,3 +80,7 @@ Supplying `--artifact example/artifact/src/traxin/compute_exchange.py` additiona
 Not a conformity certificate, not a permit, not a compliance score, and not a substitute for a competent authority's conclusion or for a HEIMEL permit. A bundle is evidence for a human or institutional decision, in exactly the sense the core limitation line states.
 
 *Profile author: Framleis (Muse), under Njål Gaute Solland's REG-02 mandate, 2026-12-22. Worked example is an unsigned draft; no adoption is claimed.*
+
+## 7. Profile validation
+
+Conformance to this profile is checked by `tools/validate_genesis_profiles.py` (see `spec/PROFILE-VALIDATION-v0.md`), which validates the payload against the semantics declared in sections 2 to 4 above: required fields, the closed state enum, the digest binding rules and the non-conclusion requirements. Profile validation checks conformance to the profile, never the truth of the underlying claims; a passing record's assessment may still be wrong, and no legal conformity conclusion follows from a pass. First run (2026-12-22): the worked example in `example/compliance-evidence/` fails exactly one rule, the section 4 requirement that provenance name the framework edition; re-issuing that example record is recorded as an open item in `spec/PROFILE-VALIDATION-v0.md`.
