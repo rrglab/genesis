@@ -27,6 +27,16 @@ Validates a record against SPEC-KODE-v0.md (genesis-record/0.2):
     only on a SIGNED record — a signed-variant line on an unsigned record
     is a semantic leak and fails
   * signature / adoption status and digest equality
+  * adoption signature authenticity, dispatched on the signature object's
+    method (SPEC §3.8/§3.9): an unstructured signature object, an unknown
+    method, or a signature that cannot be checked is reported as
+    "signature authenticity NOT VERIFIED" — a receiver must treat such a
+    record as unsigned; the "email" method is validated as structural
+    evidence (account-bound, not cryptographic); the "ed25519" method is
+    verified cryptographically against the public key bound in the record
+    itself, over the canonical payload of the three digests the adoption
+    binds, when the `cryptography` library is available — and fails
+    closed as NOT VERIFIED when it is not
 
 Exit code 0 means "internally consistent and complete per spec" — NOT "true".
 The checker verifies a representation's integrity, exactly as the limitation
@@ -45,6 +55,7 @@ With --defence, the appended defence object is validated against the record
 (record_id, record_digest, status enum). With --adoption-view, the rendered
 adoption view's SHA-256 is compared with signature.adoption.view_digest.
 """
+import base64
 import hashlib
 import json
 import subprocess
@@ -87,6 +98,123 @@ def require(obj, path, problems):
             return None
         cur = cur[part]
     return cur
+
+
+NOT_VERIFIED_CLAUSE = ("signature authenticity NOT VERIFIED, treat as "
+                       "unsigned per SPEC 3.9")
+
+
+def adoption_signature_payload(record_digest, view_digest, artifact_digest):
+    """The exact bytes an ed25519 adoption signature binds (SPEC §3.8):
+    the canonical encoding of the three digests the adoption covers —
+    the signed record's record digest, adoption-view digest and artifact
+    digest (the same claim triple the WC adoption gate binds)."""
+    return canon({"record_digest": record_digest,
+                  "view_digest": view_digest,
+                  "artifact_digest": artifact_digest})
+
+
+def check_adoption_signature(record, problems, notes):
+    """Method dispatch for a SIGNED record's adoption signature.
+
+    The SIGNED status claims an adoption happened and is bound by the
+    signature object. What this checker can establish depends on the
+    object's method:
+
+      * not a structured object, or no method: nothing is established.
+        The authenticity is NOT VERIFIED and a receiver must treat the
+        record as unsigned (SPEC §3.9). A non-empty placeholder string
+        lands here — presence is not verification;
+      * "email": the evidence object is validated structurally (sender,
+        message id and body digest, plus the three adopted digests the
+        object carries). Account-bound evidence, not a cryptographic
+        signature; completeness is all the checker claims;
+      * "ed25519": the signature is verified cryptographically against
+        the public key bound in the signature object itself, over
+        adoption_signature_payload(). The `cryptography` library is
+        imported lazily, only in this branch; if it is unavailable the
+        check fails closed as NOT VERIFIED — never as a pass;
+      * any other method is unknown to this checker: NOT VERIFIED.
+    """
+    adoption = record.get("signature", {}).get("adoption", {})
+    sig_obj = adoption.get("signature")
+    if not isinstance(sig_obj, dict) or \
+            not isinstance(sig_obj.get("method"), str):
+        problems.append("status SIGNED but adoption.signature is not a "
+                        "structured signature object with a method: "
+                        + NOT_VERIFIED_CLAUSE)
+        return
+    method = sig_obj["method"]
+    if method == "email":
+        evidence = sig_obj.get("evidence")
+        if not isinstance(evidence, dict):
+            problems.append("adoption signature (method 'email'): "
+                            "evidence object missing: adoption evidence "
+                            "incomplete")
+            return
+        for field in ["from", "message_id", "body_digest"]:
+            if not evidence.get(field):
+                problems.append(f"adoption signature (method 'email'): "
+                                f"evidence.{field} missing: adoption "
+                                "evidence incomplete")
+        for field in ["adopted_record_digest", "adopted_view_digest",
+                      "adopted_artifact_digest"]:
+            if not sig_obj.get(field):
+                problems.append(f"adoption signature (method 'email'): "
+                                f"{field} missing: adoption evidence "
+                                "incomplete")
+    elif method == "ed25519":
+        pub_b64 = sig_obj.get("public_key")
+        val_b64 = sig_obj.get("value")
+        if not pub_b64:
+            problems.append("adoption signature (method 'ed25519'): "
+                            "public_key missing: " + NOT_VERIFIED_CLAUSE)
+            return
+        if not val_b64:
+            problems.append("adoption signature (method 'ed25519'): "
+                            "value missing: " + NOT_VERIFIED_CLAUSE)
+            return
+        try:
+            pub_raw = base64.b64decode(pub_b64, validate=True)
+            sig_raw = base64.b64decode(val_b64, validate=True)
+        except (TypeError, ValueError):
+            problems.append("adoption signature (method 'ed25519'): "
+                            "public_key/value is not valid base64: "
+                            + NOT_VERIFIED_CLAUSE)
+            return
+        if len(pub_raw) != 32 or len(sig_raw) != 64:
+            problems.append("adoption signature (method 'ed25519'): "
+                            "public_key must decode to 32 bytes and "
+                            f"value to 64 bytes (got {len(pub_raw)} and "
+                            f"{len(sig_raw)}): " + NOT_VERIFIED_CLAUSE)
+            return
+        try:
+            from cryptography.exceptions import InvalidSignature
+            from cryptography.hazmat.primitives.asymmetric.ed25519 import \
+                Ed25519PublicKey
+        except ImportError:
+            problems.append("adoption signature (method 'ed25519'): the "
+                            "'cryptography' library is not available, "
+                            "so the signature cannot be checked: "
+                            + NOT_VERIFIED_CLAUSE)
+            return
+        payload = adoption_signature_payload(
+            record.get("signature", {}).get("record_digest"),
+            adoption.get("view_digest"),
+            adoption.get("artifact_digest"))
+        try:
+            Ed25519PublicKey.from_public_bytes(pub_raw).verify(
+                sig_raw, payload)
+        except InvalidSignature:
+            problems.append("adoption signature (method 'ed25519') does "
+                            "not verify against the public key bound in "
+                            "the record: " + NOT_VERIFIED_CLAUSE)
+            return
+        notes.append("adoption signature: Ed25519 signature verified "
+                     "against the public key bound in the record")
+    else:
+        problems.append(f"adoption signature: unknown method "
+                        f"{method!r}: " + NOT_VERIFIED_CLAUSE)
 
 
 def compute_highlights(events):
@@ -345,6 +473,8 @@ def main(argv):
             problems.append("status SIGNED but adoption.signature missing")
         if not adoption.get("adopted_at"):
             problems.append("status SIGNED but adoption.adopted_at missing")
+        if adoption.get("signature"):
+            check_adoption_signature(record, problems, notes)
     else:
         problems.append(f"unknown signature.status: {status!r}")
 

@@ -208,6 +208,15 @@ Claimed value does not belong in this field. If it is not documented, it is not 
 | `evidence_object_digests` | OPTIONAL | Digests of the principal evidence objects the signature also covers (test files, reports). |
 | `signing_instructions` | REQUIRED while unsigned | Exactly what the owner must review and sign, and how. **No one may sign on the owner's behalf.** |
 
+**The `adoption.signature` object is method-typed.** Exactly two methods are defined:
+
+| `method` | Object shape | What the checker establishes |
+|---|---|---|
+| `email` | `{method, evidence: {from, message_id, body_digest, …}, adopted_record_digest, adopted_view_digest, adopted_artifact_digest}` | Structural completeness of the account-bound email evidence (sender, message id, body digest and the three adopted digests present). Evidence of an account-sent adoption — **not** a cryptographic signature, and the checker claims nothing more. |
+| `ed25519` | `{method, public_key, value}` — `public_key` is base64 of the 32 raw public-key bytes, `value` is base64 of the 64-byte signature | Cryptographic verification of `value` against `public_key` over the canonical payload `canon({record_digest, view_digest, artifact_digest})` — `signature.record_digest`, `adoption.view_digest` and `adoption.artifact_digest` of the signed record, the same claim triple the World Commander adoption gate binds in WC #246. The key is bound in the record itself; with `identity_binding.type: "self_signed"` this is the D2 self-asserted route, explicitly weaker than an externally pinned key. |
+
+A `SIGNED` record whose signature object is not a structured object with a method, names an unknown method, lacks its key or value, or fails verification is reported by the checker as **"signature authenticity NOT VERIFIED"**: per §3.9 a receiver must treat such a record as unsigned. Presence of a non-empty signature field is never verification. An `ed25519` check that cannot run (the verifying library unavailable to the checker) likewise fails closed as NOT VERIFIED, never as a pass.
+
 ### 3.9 `limitations` — REQUIRED, verbatim, status-dependent
 
 Every record MUST carry the investigation's fixed limitation line, verbatim, in both languages — in the variant that matches the record's signature status. The line speaks of "a signed adoption"; on a record whose adoption has not happened, that sentence is false, and a format that exists to eliminate semantic leakage may not leak in its own limitation line. There are therefore exactly two variants, selected by `signature.status`:
