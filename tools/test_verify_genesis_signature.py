@@ -12,10 +12,16 @@ signature object's method (SPEC-KODE-v0.md sections 3.8/3.9):
     showed passing with byte-identical output — now fails, naming
     signature authenticity NOT VERIFIED;
   * an ed25519 signature object is verified cryptographically against
-    the public key bound in the record itself, over the canonical
-    payload of the three digests the adoption binds (record, view,
-    artifact); a flipped signature value fails, and a missing public
-    key fails closed as NOT VERIFIED;
+    the public key bound in the record itself, over the adoption
+    signing bytes (the REHT-GENESIS-ADOPTION-V1 domain prefix and the
+    canonical encoding of the record id, the three digests the
+    adoption binds, the adoption statement, the identity binding, the
+    adoption time and the key id — the WC #246 binding); a flipped
+    signature value fails, a missing public key fails closed as NOT
+    VERIFIED, and changing only the identity binding or only the
+    adoption statement after signing fails verification, because both
+    are inside the signed bytes; the pass note names the evidence
+    level (a self-asserted key, not an externally pinned identity);
   * an unknown method fails closed;
   * the two UNSIGNED_DRAFT examples are untouched by the dispatch.
 
@@ -130,19 +136,38 @@ def main() -> int:
 
     key = Ed25519PrivateKey.generate()
     pub_raw = key.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+    key_id = "synthetic-test-key-1"
 
     def ed25519_object(record) -> dict:
         adoption = record["signature"]["adoption"]
-        payload = canon({
+        payload = b"REHT-GENESIS-ADOPTION-V1\x00" + canon({
+            "record_id": record["record_id"],
             "record_digest": record["signature"]["record_digest"],
             "view_digest": adoption["view_digest"],
             "artifact_digest": adoption["artifact_digest"],
+            "statement": adoption["statement"],
+            "identity_binding": adoption["identity_binding"],
+            "adopted_at": adoption["adopted_at"],
+            "key_id": key_id,
         })
         return {
             "method": "ed25519",
+            "key_id": key_id,
             "public_key": base64.b64encode(pub_raw).decode("ascii"),
             "value": base64.b64encode(key.sign(payload)).decode("ascii"),
         }
+
+    def signed_record() -> dict:
+        record = json.loads(SIGNED_EXAMPLE.read_text(encoding="utf-8"))
+        record["signature"]["adoption"]["signature"] = \
+            ed25519_object(record)
+        return record
+
+    def write_record(record, tmp: Path, name: str) -> Path:
+        out = tmp / name
+        out.write_text(json.dumps(record, indent=1, ensure_ascii=False),
+                       encoding="utf-8")
+        return out
 
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
@@ -179,6 +204,29 @@ def main() -> int:
         expect("ed25519 pass names the verification",
                "Ed25519 signature verified against the public key bound "
                "in the record" in out, out)
+        expect("ed25519 pass names the self-asserted evidence level",
+               "self-asserted key" in out
+               and "not an externally pinned identity" in out, out)
+
+        # --- Changed identity binding breaks the signature --------------
+        record = signed_record()
+        record["signature"]["adoption"]["identity_binding"]["ref"] = \
+            "mallory@evil.example"
+        path = write_record(record, tmp, "ed25519-identity-changed.json")
+        code, stdout, stderr = run_checker(path)
+        out = stdout + stderr
+        expect("ed25519 with changed identity_binding fails",
+               code == 1 and "does not verify" in out, out)
+
+        # --- Changed adoption statement breaks the signature ------------
+        record = signed_record()
+        record["signature"]["adoption"]["statement"] += \
+            " (altered after signing)"
+        path = write_record(record, tmp, "ed25519-statement-changed.json")
+        code, stdout, stderr = run_checker(path)
+        out = stdout + stderr
+        expect("ed25519 with changed statement fails",
+               code == 1 and "does not verify" in out, out)
 
         # --- One flipped value in the signature fails -------------------
         def flip_value(record):
