@@ -172,6 +172,20 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
 
+        # A preserved draft-to-signed transition can change record/view
+        # digests, but never the adopted artifact. Arbitrary hexadecimal
+        # strings are evidence claims, not independently checked bindings.
+        path = mutated(lambda r: r["signature"]["adoption"]["signature"].__setitem__(
+            "adopted_artifact_digest", "0" * 64), tmp, "email-wrong-artifact.json")
+        code, stdout, stderr = run_checker(path)
+        expect("email evidence referring to another artifact fails",
+               code == 1 and "artifact digest mismatch" in stdout + stderr, stdout + stderr)
+        path = mutated(lambda r: r["signature"]["adoption"]["signature"].__setitem__(
+            "adopted_record_digest", "not-a-sha256"), tmp, "email-invalid-digest.json")
+        code, stdout, stderr = run_checker(path)
+        expect("email evidence malformed adopted digest fails",
+               code == 1 and "invalid SHA-256" in stdout + stderr, stdout + stderr)
+
         # --- The review's placeholder mutation now fails ----------------
         path = mutated(
             lambda r: r["signature"]["adoption"].__setitem__(

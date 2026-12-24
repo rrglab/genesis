@@ -191,10 +191,24 @@ def check_adoption_signature(record, problems, notes):
                                 "evidence incomplete")
         for field in ["adopted_record_digest", "adopted_view_digest",
                       "adopted_artifact_digest"]:
-            if not sig_obj.get(field):
+            value = sig_obj.get(field)
+            if not value:
                 problems.append(f"adoption signature (method 'email'): "
                                 f"{field} missing: adoption evidence "
                                 "incomplete")
+            elif (not isinstance(value, str) or len(value) != 64 or
+                  any(c not in "0123456789abcdef" for c in value)):
+                problems.append(f"adoption signature (method 'email'): "
+                                f"{field} invalid SHA-256")
+        # A historical email can bind the draft record/view while the
+        # signed variant was generated later. Do not infer their linkage
+        # from presence or rewrite the original claims. The artifact,
+        # however, must be the exact same artifact in either variant.
+        if (sig_obj.get("adopted_artifact_digest") and
+                sig_obj["adopted_artifact_digest"] != adoption.get("artifact_digest")):
+            problems.append("adoption signature (method 'email'): "
+                            "artifact digest mismatch: adoption evidence "
+                            "refers to another artifact")
     elif method == "ed25519":
         if not sig_obj.get("key_id"):
             problems.append("adoption signature (method 'ed25519'): "
